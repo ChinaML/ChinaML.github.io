@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Directing the Virtual Camera in 9:16: Kling, Seedance, Veo &amp; Runway — 9×16 Craft</title>
+  <meta name="description" content="Practical 9:16 cinematography for AI micro-dramas: framing for mobile UI dead zones, Start/End Frame choreography, and routing shots across Kling, Seedance, Veo, Runway, and Wan." />
+  <link rel="canonical" href="https://chinaml.github.io/articles/video-models-and-vertical-camera.html" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark">9:16</span>
+        <span>9×16 Craft</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../index.html">← Field Guide Home</a>
+        <a href="script-and-retention-engineering.html">01. Scripting</a>
+        <a href="character-consistency-playbook.html">02. Consistency</a>
+        <a href="video-models-and-vertical-camera.html" class="active">03. Camera</a>
+        <a href="voice-lipsync-and-post.html">04. Voice &amp; Law</a>
+      </nav>
+    </div>
+  </header>
+
+  <article>
+    <header class="article-header">
+      <div class="prose-container">
+        <span class="eyebrow">Chapter 03 · 9:16 Cinematography &amp; Model Routing</span>
+        <h1>Directing the Virtual Camera: Start/End Frames &amp; Model Routing</h1>
+        <p class="article-subtitle">
+          Shooting vertical 9:16 changes every blocking rule you learned from widescreen movies. Here is how AI directors block vertical tension, lock motion paths, and route shots across five leading video engines.
+        </p>
+        <div class="byline">Published by 9×16 Craft Editorial · 10 min read</div>
+      </div>
+    </header>
+
+    <div class="prose prose-container">
+      <p>
+        In classic 16:9 cinema, width is free. You can park two actors on opposite ends of a leather sofa, leave atmospheric negative space around them, and let the audience’s eyes ping-pong horizontally. Try doing that in a vertical 9:16 smartphone frame and your two actors shrink to the size of postage stamps—while the top and bottom halves of the screen show nothing but ceiling drywall and carpet.
+      </p>
+      <p>
+        Even worse, most image and video models were heavily trained on horizontal cinema stills. If you don’t actively direct vertical composition in your keyframe prompts, AI defaults to awkward dead headroom or cuts off hands right at the wrist.
+      </p>
+
+      <h2>1. Three Laws of 9:16 Vertical Blocking</h2>
+      <ol>
+        <li><strong>Stack Depth Instead of Width:</strong> When two characters share a vertical shot, stage them along the Z-axis (depth), not side-by-side! Put Character A in sharp foreground left-of-center (from the shoulders up) and stage Character B slightly behind their right shoulder in shallow depth-of-field—then rack focus between them. Vertical frames love foreground-to-background tension.</li>
+        <li><strong>Guard the UI Dead Zones:</strong> On TikTok, Douyin, ReelShort, and YouTube Shorts, the rightmost 14%–16% of the frame is covered by heart, comment, bookmark, and episode-list buttons, while the bottom 20%–22% holds series titles and progress scrubbers. Keep eyes anchored in the <strong>upper-middle third (30%–42% from the top edge)</strong>, and never place crucial visual clues—like a text message on a phone screen or a poisoned ring—in the bottom-right corner.</li>
+        <li><strong>Favor Close-Ups Over Wide Shots (The 70/20/10 Ratio):</strong> A punchy micro-drama episode typically runs <strong>70% close-ups and medium close-ups</strong>, <strong>20% over-the-shoulder / depth two-shots</strong>, and only <strong>10% wide establishing shots</strong> (held for just 1.5 to 2.5 seconds to reset geography).</li>
+      </ol>
+
+      <h2>2. Mastering Deterministic Motion: Start &amp; End Frames</h2>
+      <p>
+        Suppose you feed a single starting image into an Image-to-Video model with the prompt: <em>“Elena stands up abruptly, knocks over her wine glass, and glares down at the camera.”</em> Half the time, the model has Elena stand up too slowly; the other half, the wine glass floats sideways like it’s on the Moon.
+      </p>
+      <p>
+        The single biggest directorial unlock in modern AI video is <strong>Start-and-End Frame Anchoring</strong> (supported natively in tools like Kling, Google Veo, Wan, and Seedance):
+      </p>
+      <div class="code-card">
+Frame A (0.0s Start Keyframe): Elena seated calmly at table, fingers resting on wine stem.
+Frame B (4.5s End Keyframe):   Low-angle shot looking up at Elena standing tall, spilled red wine across white tablecloth.
+Video Prompt: "Rapid camera tilt up as the woman slams her hand down, knocking the wine glass over as she rises furiously."
+      </div>
+      <p>
+        By locking <em>both</em> endpoints of the shot, you stop asking the video model to invent staging—it simply solves the physical bridge between two compositions you already approved! Even better, you can extract the exact final frame of Clip 1 (using <code>ffmpeg</code> or your NLE), tweak the angle or expression via image-to-image editing, and use that as Frame A of Clip 2 for buttery match-on-action cuts.
+      </p>
+
+      <h2>3. Multi-Model Routing: Who Gets Which Shot?</h2>
+      <p>
+        Ask five veteran AI micro-drama producers what model they use, and every single one will laugh and say: <em>“All of them—depending on the shot!”</em> Here is how a typical 16-shot episode gets routed across engines:
+      </p>
+      <ul>
+        <li><strong>Shots 1 &amp; 9 (Establishing Weather / High-End Lighting + Sound):</strong> Routed to <strong>Google Veo (3.1)</strong>. When you need rain streaking down skyscraper glass, volumetric headlights, and rich synchronized thunder/city ambience right out of the box, Veo’s physical lighting realism shines.</li>
+        <li><strong>Shots 2, 5, 8, 12 (Physical Action, Fights &amp; Two-Person Blocking):</strong> Routed to <strong>Kling (3.0)</strong>. Kling handles momentum, cloth physics, grabbing a wrist, spinning around in corridors, and multi-shot structural cameras with remarkably grounded weight.</li>
+        <li><strong>Shots 3, 6, 11 (Multi-Prop &amp; Continuity Sequences):</strong> Routed to <strong>Seedance (2.5)</strong>. When a scene requires a character to hold a specific ancestral dagger inside a specific temple set while matching a reference motion rhythm, Seedance’s multi-modal reference conditioning keeps props from mutating.</li>
+        <li><strong>Shots 4, 10, 15 (Subtle Emotional Micro-Expressions):</strong> Routed to <strong>Runway (Gen-4 / Act-Two)</strong>. Text prompts are terrible at describing a <em>“half-suppressed, heartbroken smile where the left eye twitches.”</em> Recording yourself performing that exact expression on your phone camera for four seconds and transferring the motion onto your character keyframe via Act-Two gives instant human soul.</li>
+        <li><strong>Background Crowd / Stylized Action Batches:</strong> Routed to <strong>Wan (2.6)</strong> in ComfyUI with pose/depth ControlNets when you want deterministic choreography at low cloud-GPU cost.</li>
+      </ul>
+
+      <div class="callout">
+        <div class="callout-title">Prompting Camera Verbs That Actually Work</div>
+        Skip vague adjectives like <em>“cinematic masterpiece, 8K, ultra epic.”</em> Video models respond best to concrete physical camera instructions: <code>handheld push-in</code>, <code>whip pan left to reveal</code>, <code>slow rack focus from foreground gun to background doorway</code>, <code>locked-off tripod static shot</code>. And remember: in fast dialogue scenes, <strong>static cameras often look more expensive</strong> than dizzying constant drone swoops!
+      </div>
+
+      <p>
+        With crisp, consistent 9:16 visual clips on your hard drive, you have built the body of your show. Now comes the soul: voices that make viewers feel something.
+      </p>
+
+      <p style="margin-top: 2.5rem;">
+        <a href="voice-lipsync-and-post.html" class="btn btn-primary">Next: Chapter 04 — Voice, Lip-Sync &amp; Copyright Law →</a>
+      </p>
+    </div>
+  </article>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="padding-top: 0;">
+      <span><a href="../index.html" style="color: #fff;">← Back to 9×16 Craft Overview</a></span>
+      <span>Chapter 03 of 04 · AI Micro-Drama Production Survey</span>
+    </div>
+  </footer>
+</body>
+</html>

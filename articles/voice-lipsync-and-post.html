@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voices That Actually Act: Lip-Sync, J-Cut Editing &amp; Copyright Law — 9×16 Craft</title>
+  <meta name="description" content="Audio-first workflows for AI micro-dramas: Speech-to-Speech acting, Hedra &amp; Kling lip-sync, hiding 5-second AI seams with J-cuts, multilingual localization, and 2026 copyright law." />
+  <link rel="canonical" href="https://chinaml.github.io/articles/voice-lipsync-and-post.html" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark">9:16</span>
+        <span>9×16 Craft</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../index.html">← Field Guide Home</a>
+        <a href="script-and-retention-engineering.html">01. Scripting</a>
+        <a href="character-consistency-playbook.html">02. Consistency</a>
+        <a href="video-models-and-vertical-camera.html">03. Camera</a>
+        <a href="voice-lipsync-and-post.html" class="active">04. Voice &amp; Law</a>
+      </nav>
+    </div>
+  </header>
+
+  <article>
+    <header class="article-header">
+      <div class="prose-container">
+        <span class="eyebrow">Chapter 04 · Sound, Finishing &amp; Legal Playbook</span>
+        <h1>Voices That Actually Act: Lip-Sync, J-Cut Editing &amp; Copyright Law</h1>
+        <p class="article-subtitle">
+          Sound is 60% of perceived visual quality on a phone. Learn how studios direct emotional AI voice tracks, nail lip-sync without uncanny teeth, edit past clip seams, and legally protect finished shows.
+        </p>
+        <div class="byline">Published by 9×16 Craft Editorial · 11 min read</div>
+      </div>
+    </header>
+
+    <div class="prose prose-container">
+      <p>
+        Do a quick experiment tonight: mute a hit vertical drama for thirty seconds, then watch an amateur AI drama with the sound turned up. You’ll notice something wild immediately. Viewers watching on a 6-inch screen while lying on a couch forgive minor background blurriness all day long—<strong>as long as the voices crack with real betrayal, the slap lands on beat, and the music swells right at 0:58.</strong>
+      </p>
+      <p>
+        Conversely, even pristine 4K renders feel lifeless the moment two characters trade lines in that polite, evenly-paced “audiobook narrator” cadence typical of raw text-to-speech.
+      </p>
+
+      <h2>1. The Secret Weapon: Speech-to-Speech (STS) Over Raw TTS</h2>
+      <p>
+        Typing text into ElevenLabs, Fish Audio, or MiniMax Audio and clicking “Generate” works fine for calm narration. It struggles when a character needs to start a line whispering through clenched teeth, pause half a beat in disbelief, and suddenly shout the last three words.
+      </p>
+      <p>
+        Professional AI directors use <strong>Speech-to-Speech (Voice Changer / Voice Conversion)</strong> instead:
+      </p>
+      <ol>
+        <li>One human director (yes, even sitting in a bedroom closet with a $90 USB mic!) performs the scratch lines for <em>every</em> character in the episode—nailing the exact sarcastic timing, sharp inhales, stutters, and overlapping interruptions.</li>
+        <li>Each scratch audio clip is routed through a dedicated synthetic voice profile locked to that character (so one human actor cleanly voices the 60-year-old matriarch, the 25-year-old heroine, and the gravelly detective).</li>
+        <li>Result: 100% human dramatic rhythm paired with 100% distinct, studio-clean character voices across 80 episodes.</li>
+      </ol>
+
+      <h2>2. Staging Lip-Sync Without Falling Into the Uncanny Valley</h2>
+      <p>
+        Once your emotional dialogue track is locked, how do you sync mouths cleanly? Dedicated audio-driven facial engines—like <strong>Hedra</strong>, <strong>Kling Lip-Sync</strong>, <strong>Sync Labs</strong>, and open-source <strong>LatentSync</strong>—map phonemes directly onto mouth, jaw, and cheek muscles. Still, veteran editors follow three battle-tested guardrails so viewers never spot “rubber lips”:
+      </p>
+      <ul>
+        <li><strong>Don’t show the speaker’s mouth for every single word!</strong> Watch any Oscar-winning drama: during an emotional monologue, the camera spends nearly <em>half</em> the line on the <strong>listener’s silent reaction close-up</strong>! Cutting away to a trembling hand, a narrowing eye, or a shocked onlooker not only cuts your lip-sync compute bill in half—it makes your editing feel like real cinema instead of a talking-avatar presentation.</li>
+        <li><strong>Avoid extreme 90° profile lip-sync:</strong> Most lip-sync models excel on front and 3/4 angles and struggle when only half the lips are visible in silhouette. Save side profiles for silent glares or over-the-shoulder listening beats.</li>
+        <li><strong>Match vocal energy to base plate tension:</strong> Never feed a screaming audio clip into a serene, smiling base keyframe! If the line is shouted, generate the base image/video plate with furrowed brows and tensed neck muscles first so the mouth sync harmonizes with the upper face.</li>
+      </ul>
+
+      <h2>3. NLE Finishing: How J-Cuts Erase the “5-Second AI Rhythm”</h2>
+      <p>
+        Why can you sometimes tell an AI film was stitched from 5-second clips even when the visuals look great? Because beginners cut audio and video at the exact same frame every 5.0 seconds: <em>Clip 1 plays → silence → hard cut → Clip 2 plays.</em>
+      </p>
+      <div class="code-card">
+Amateur Cut: [Video A: 0–5s] | [Video B: 5–10s]
+             [Audio A: 0–5s] | [Audio B: 5–10s]  ← Robotic 5s heartbeat!
+
+Studio Cut:  [Video A: 0–3.8s] | [Video B (Reaction): 3.8–6.1s] | [Video C: 6.1–9.5s]
+             [Ambient Room Tone + Rain Stem Continuous Across Entire Scene ------------]
+             [Character A LineStarts at 3.2s -----> bleeds over cut (L-Cut) ---------->]
+      </div>
+      <p>
+        Trimming raw AI clips down to their best <strong>1.8 to 3.8 seconds</strong>, bridging every cut with continuous room tone, starting the next speaker’s sharp inhale 6 frames <em>before</em> cutting to their face (a classic <strong>J-cut</strong>), and layering crisp foley (footsteps, chair creaks, cloth movement, subtle sub-bass impacts) instantly dissolves the mechanical cadence of generative clips. Finish by running a clean upscale pass (such as Topaz Video AI or native 4K mastering) and placing bold, high-stroke 2-to-5-word kinetic captions strictly inside your vertical safe zone.
+      </p>
+
+      <h2>4. The Global Arbitrage: 48-Hour Multilingual Localization</h2>
+      <p>
+        Here is where unit economics become truly asymmetric. When a traditional live-action drama shoots in Mandarin or English, re-shooting for Latin America, Indonesia, or Japan is impossible, and cheap voice-overs clash with actors’ visible mouth movements. Because an AI micro-drama already separates clean dialogue stems, background music/foley stems, and base character video plates, studios can translate scripts with cultural idiom adaptation, clone the <em>exact same synthetic cast voices</em> into Spanish, Brazilian Portuguese, Bahasa, and Japanese, re-run lip-sync on close-ups, and launch across five continents in a single weekend.
+      </p>
+
+      <h2>5. Copyright Protection &amp; Mandatory Disclosures in 2026</h2>
+      <p>
+        Finally, treat legal hygiene as part of post-production—not an afterthought:
+      </p>
+      <div class="callout callout-green">
+        <div class="callout-title">Your Studio Legal Checklist</div>
+        <ul>
+          <li><strong>Archive Proof of Human Authorship:</strong> Landmark decisions (such as the Wuhan Jiang’an District Court’s copyright enforcement over a 47-episode AI series) protect AI dramas specifically when creators prove multi-stage human creative choices. Archive dated script drafts, Character Bible sheets, prompt logs, and DaVinci/CapCut project timelines in Git or cloud storage.</li>
+          <li><strong>Respect Likeness &amp; Voice Rights:</strong> Never train LoRAs on real celebrities or clone voice actors without explicit commercial contracts. Synthetic-born original faces and licensed voice libraries keep distribution clean worldwide.</li>
+          <li><strong>Apply Mandatory AI Labels:</strong> Include both visible episode disclosures and C2PA / platform synthetic-media toggles on Douyin, Kuaishou, TikTok, YouTube, and ReelShort submissions to stay compliant with regulatory rules like China’s NRTA framework and Western platform policies.</li>
+        </ul>
+      </div>
+
+      <p>
+        Put all five stages together—retention-engineered writing, a locked Character Bible, smart multi-model camera routing, expressive Speech-to-Speech acting, and tight NLE sound editing—and AI stops being a gimmick. It becomes the most accessible serialized storytelling studio ever put in the hands of a three-person crew.
+      </p>
+
+      <p style="margin-top: 2.5rem;">
+        <a href="../index.html" class="btn btn-primary">← Return to the Complete 9×16 Craft Overview</a>
+      </p>
+    </div>
+  </article>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="padding-top: 0;">
+      <span><a href="../index.html" style="color: #fff;">← Back to 9×16 Craft Overview</a></span>
+      <span>Chapter 04 of 04 · AI Micro-Drama Production Survey</span>
+    </div>
+  </footer>
+</body>
+</html>

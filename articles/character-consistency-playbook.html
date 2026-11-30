@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Killing “Face Drift”: AI Micro-Drama Character Consistency Playbook — 9×16 Craft</title>
+  <meta name="description" content="How AI short-drama studios keep synthetic actors looking identical across 80 episodes using 4-angle Character Bibles, Kling Elements, Seedance multi-reference, and Flux LoRAs." />
+  <link rel="canonical" href="https://chinaml.github.io/articles/character-consistency-playbook.html" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark">9:16</span>
+        <span>9×16 Craft</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../index.html">← Field Guide Home</a>
+        <a href="script-and-retention-engineering.html">01. Scripting</a>
+        <a href="character-consistency-playbook.html" class="active">02. Consistency</a>
+        <a href="video-models-and-vertical-camera.html">03. Camera</a>
+        <a href="voice-lipsync-and-post.html">04. Voice &amp; Law</a>
+      </nav>
+    </div>
+  </header>
+
+  <article>
+    <header class="article-header">
+      <div class="prose-container">
+        <span class="eyebrow">Chapter 02 · Pre-Production &amp; Identity Architecture</span>
+        <h1>Killing “Face Drift”: Keeping AI Actors Identical Across 80 Episodes</h1>
+        <p class="article-subtitle">
+          Nothing snaps an audience out of a story faster than your hero’s jawline changing between shots. Here is the exact Character Bible workflow that solved AI filmmaking’s biggest headache.
+        </p>
+        <div class="byline">Published by 9×16 Craft Editorial · 10 min read</div>
+      </div>
+    </header>
+
+    <div class="prose prose-container">
+      <p>
+        Let’s be honest about why early AI short dramas got roasted in comment sections. A villain would smirk in close-up with sharp cheekbones and silver-rimmed glasses. Two seconds later, in the wide shot, his glasses had melted into gold wire, his hairline had crept forward an inch, and his tie had switched from burgundy to navy blue.
+      </p>
+      <p>
+        Viewers don’t consciously count shirt buttons, but human brains have dedicated neural hardware—the fusiform face area—built specifically to spot tiny facial mismatches. When a character’s bone structure drifts by even 10%, your brain quietly whispers: <em>“Wait, is that a different guy, or is that the brother?”</em> Once viewers spend mental energy decoding who is on screen, emotional immersion dies.
+      </p>
+      <p>
+        Today’s top vertical studios treat character consistency not as a prompt trick, but as a <strong>database problem</strong> solved before Episode 1 ever renders.
+      </p>
+
+      <h2>1. Building Your Master Character Bible</h2>
+      <p>
+        Think of a live-action costume and makeup test day. Before principal photography starts, actors stand in front of neutral gray backdrops while continuity photographers snap every angle. AI studios replicate this exact step digitally:
+      </p>
+      <ul>
+        <li><strong>Neutral Lighting First:</strong> Never use a moody, neon-lit cyber-alley portrait as your master character reference! If purple neon is baked into your reference face, the video model will stubbornly paint purple shadows onto your actor’s nose during a bright sunny breakfast scene in Episode 14. Always build master sheets under flat, soft 5600K studio daylight against a plain neutral gray background.</li>
+        <li><strong>The 4-Angle Turnaround Plate:</strong> For every named character, generate a crisp, upscaled sheet containing four views: <em>Dead-front close-up</em>, <em>45-degree three-quarter view</em> (the workhorse angle of vertical dialogue), <em>90-degree side profile</em>, and <em>full-body standing posture</em>.</li>
+        <li><strong>Distinct Silhouette Anchors:</strong> Avoid letting your image generator produce five “generic handsome CEOs” who all share the exact same haircut and navy suit. Give each character two unmistakable visual anchors—a silver streak at the left temple, a specific jade pendant, horn-rimmed frames, or a sharp eyebrow scar.</li>
+        <li><strong>Locked Wardrobe IDs:</strong> Instead of re-describing outfits from memory in every prompt, create dedicated full-body reference plates for each outfit change (e.g., <code>@Liam_Tuxedo</code>, <code>@Liam_TacticalJacket</code>, <code>@Liam_HospitalGown</code>).</li>
+      </ul>
+
+      <h2>2. Three Technical Paths to Lock Identity (Pick Your Tier)</h2>
+      <p>
+        Depending on your team size and visual style, studios in 2026 rely on three proven identity architectures:
+      </p>
+
+      <h3>Path A: Native Multi-Reference Video Models (Fastest Setup)</h3>
+      <p>
+        Modern video engines like <strong>Kling</strong> (via <em>Character Elements</em>) and <strong>Seedance</strong> (via unified multi-reference slots) let you upload 2 to 4 clean reference angles of your actor alongside an environment image and prop image. When you prompt <em>“Character A slams the folder onto Desk B,”</em> the model conditions its latent diffusion directly on those uploaded reference tensors. For 80% of narrative studios, generating a still keyframe with multi-image reference first—and only feeding approved stills into Image-to-Video—already hits commercial broadcast consistency.
+      </p>
+
+      <h3>Path B: Unified Short-Drama Workspaces (Best for Small Writer-Director Teams)</h3>
+      <p>
+        Purpose-built vertical studios like <strong>Higgsfield Short Drama Studio</strong>, <strong>Morphic</strong>, <strong>Google Flow</strong>, and <strong>OpenArt</strong> wrap identity locking behind clean <code>@CharacterName</code> tags (such as persistent character IDs). Once you register <code>@Elena</code> in your project’s Cast &amp; World library, typing <code>@Elena turns toward @Marcus in @ PenthouseLobby</code> automatically injects the right visual embeddings behind the scenes without manual node wiring.
+      </p>
+
+      <h3>Path C: Custom Flux / Wan LoRAs + PuLID in ComfyUI (Maximum Studio Control)</h3>
+      <p>
+        When a studio commits to an 80-to-100 episode flagship show—or wants a recurring “virtual contract actor” who stars across five different series—nothing beats training a lightweight <strong>Character LoRA</strong> (Low-Rank Adaptation). Using 20 to 30 synthetic multi-angle, multi-expression images of your character, training a Flux image LoRA (or Wan video LoRA) takes roughly 30–60 minutes on a cloud GPU. Paired with <strong>IP-Adapter</strong> or <strong>PuLID</strong> face-identity guidance, your lead can cry, scream, sprint through rain, or age ten years while retaining 99% bone-structure fidelity.
+      </p>
+
+      <div class="callout callout-green">
+        <div class="callout-title">Pro Studio Shortcut: Don’t Forget Environment Plates!</div>
+        Viewers notice morphing bedrooms almost as fast as morphing faces. If ten scenes happen inside the villain’s office, generate <strong>three master empty room angles</strong> (wide establishing, behind-the-desk reverse, and doorway view) once—then composite or multi-reference your characters into those exact architectural plates every single time.
+      </div>
+
+      <h2>3. The “Keyframes First, Motion Second” Golden Rule</h2>
+      <p>
+        Why do beginners burn $500 of video credits in an afternoon with inconsistent faces? Because they fix consistency bugs <em>inside the video generator</em>, where every 5-second test costs 10× to 30× more than a still image!
+      </p>
+      <div class="code-card">
+Bad Workflow:  Script → Text-to-Video (pray face looks right) → Reroll video 9 times ($$$)
+Pro Workflow:  Script → Generate 9:16 Keyframe Stills ($0.02/shot) → QC Faces, Hands &amp; Outfits → Animate Approved Stills via Image-to-Video
+      </div>
+      <p>
+        When you inspect a full episode’s 16 still keyframes laid out side by side like a comic book before generating a single frame of video, spotting a wrong tie color or drifted nose takes three seconds and costs two cents to inpaint. Once your comic-strip board looks rock solid, bringing it to life with virtual cameras becomes joyful instead of frustrating.
+      </p>
+
+      <p style="margin-top: 2.5rem;">
+        <a href="video-models-and-vertical-camera.html" class="btn btn-primary">Next: Chapter 03 — Directing the Virtual Camera →</a>
+      </p>
+    </div>
+  </article>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="padding-top: 0;">
+      <span><a href="../index.html" style="color: #fff;">← Back to 9×16 Craft Overview</a></span>
+      <span>Chapter 02 of 04 · AI Micro-Drama Production Survey</span>
+    </div>
+  </footer>
+</body>
+</html>
