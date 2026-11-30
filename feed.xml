@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>9×16 Craft — AI Micro-Drama Production Survey</title>
+    <link>https://chinaml.github.io/</link>
+    <description>A research-backed, plain-English field guide to producing serialized 9:16 vertical AI short dramas: script retention engineering, character consistency, multi-model video routing, lip-sync, unit economics, and copyright law.</description>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 30 Nov 2026 17:00:00 GMT</lastBuildDate>
+    <atom:link href="https://chinaml.github.io/feed.xml" rel="self" type="application/rss+xml" />
+
+    <item>
+      <title>The 3–15–60 Rule: Writing Vertical Scripts Viewers Can’t Swipe Past</title>
+      <link>https://chinaml.github.io/articles/script-and-retention-engineering.html</link>
+      <guid>https://chinaml.github.io/articles/script-and-retention-engineering.html</guid>
+      <pubDate>Mon, 30 Nov 2026 16:00:00 GMT</pubDate>
+      <description>Why traditional movie structure fails on smartphones, how to engineer 3-second cold hooks and Episode-10 paywall cliffhangers, and how studios use LLMs without getting robotic dialogue.</description>
+    </item>
+
+    <item>
+      <title>Killing “Face Drift”: Keeping AI Actors Identical Across 80 Episodes</title>
+      <link>https://chinaml.github.io/articles/character-consistency-playbook.html</link>
+      <guid>https://chinaml.github.io/articles/character-consistency-playbook.html</guid>
+      <pubDate>Mon, 30 Nov 2026 16:15:00 GMT</pubDate>
+      <description>Building neutral-lit 4-angle Character Bibles, locking wardrobe tokens, and comparing Kling Elements, Seedance multi-reference, workspace IDs, and Flux/Wan LoRAs.</description>
+    </item>
+
+    <item>
+      <title>Directing the Virtual Camera: Start/End Frames &amp; Model Routing in 9:16</title>
+      <link>https://chinaml.github.io/articles/video-models-and-vertical-camera.html</link>
+      <guid>https://chinaml.github.io/articles/video-models-and-vertical-camera.html</guid>
+      <pubDate>Mon, 30 Nov 2026 16:30:00 GMT</pubDate>
+      <description>Staging depth in narrow 9:16 vertical frames, avoiding TikTok/ReelShort UI dead zones, anchoring Start &amp; End keyframes, and routing shots across Kling, Seedance, Veo, Runway, and Wan.</description>
+    </item>
+
+    <item>
+      <title>Voices That Actually Act: Lip-Sync, J-Cut Editing &amp; Copyright Law</title>
+      <link>https://chinaml.github.io/articles/voice-lipsync-and-post.html</link>
+      <guid>https://chinaml.github.io/articles/voice-lipsync-and-post.html</guid>
+      <pubDate>Mon, 30 Nov 2026 16:45:00 GMT</pubDate>
+      <description>Why Speech-to-Speech beats raw TTS, clean phoneme lip-sync with Hedra and Act-Two, hiding 5-second AI seams with J-cuts, 48-hour multilingual dubbing, and 2026 AI copyright precedents.</description>
+    </item>
+  </channel>
+</rss>

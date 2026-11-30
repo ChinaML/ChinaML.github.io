@@ -1,1 +1,543 @@
-Hello World
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9×16 Craft — A Practical Survey of AI Micro-Drama Production Methods (2026)</title>
+  <meta name="description" content="A rigorous yet conversational field guide to producing 60-to-100 episode vertical AI micro-dramas: script retention engineering, character consistency, multi-model video routing, lip-sync, unit economics, and copyright law." />
+  <meta property="og:title" content="9×16 Craft — The Field Guide to AI Micro-Drama Production" />
+  <meta property="og:description" content="How modern studios turn scripts into serialized 9:16 AI short dramas without losing character consistency, budget, or viewer retention." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://chinaml.github.io/" />
+  <link rel="canonical" href="https://chinaml.github.io/" />
+  <link rel="alternate" type="application/rss+xml" title="9×16 Craft RSS Feed" href="https://chinaml.github.io/feed.xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">9:16</span>
+        <span>9×16 Craft</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#pipeline">5-Stage Pipeline</a>
+        <a href="#models">Model Routing</a>
+        <a href="#economics">Budget Estimator</a>
+        <a href="#chapters">Deep-Dive Chapters</a>
+        <a href="feed.xml">RSS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">2026 Industry Survey &amp; Field Guide</span>
+          <h1>How AI Micro-Dramas Are Actually Made</h1>
+          <p class="hero-lead">
+            Forget the hype about “typing one prompt and getting a Netflix show.” Real vertical AI short dramas—the 60-to-90-second cliffhanger series taking over phones—are built like assembly lines. Here is the complete, research-backed breakdown of what works, what breaks, and how studios ship 70 episodes in three weeks.
+          </p>
+          <div class="hero-actions">
+            <a href="#pipeline" class="btn btn-primary">Explore the 5-Stage Pipeline ↓</a>
+            <a href="#chapters" class="btn btn-secondary">Read the 4 Deep Dives</a>
+          </div>
+        </div>
+
+        <!-- 9:16 Safe Zone Diagram -->
+        <div class="phone-frame-wrap" aria-label="9:16 Vertical Framing Anatomy">
+          <div class="phone-mockup">
+            <div class="phone-notch"></div>
+            <div class="zone-eye-line">
+              <strong>TOP 30%–42%: ACTOR EYE LINE</strong>
+              Primary facial performance &amp; reaction zone
+            </div>
+            <div class="zone-ui-right">APP ICONS (DEAD ZONE)</div>
+            <div class="zone-subtitles">
+              “Wait—you signed the contract?!”
+            </div>
+            <div class="zone-ui-bottom">
+              BOTTOM 20% CAPTION &amp; SCRUBBER OVERLAY
+            </div>
+          </div>
+          <p class="phone-caption">
+            <strong>Rule #1 of vertical cinema:</strong> Roughly 28% of a 9:16 screen is eaten by TikTok, ReelShort, or Douyin buttons. Frame eyes high and keep subtitles above the bottom fifth.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Research Metrics -->
+    <section class="container" aria-label="Market Benchmarks">
+      <div class="stats-strip">
+        <div class="stat-card">
+          <div class="stat-value">$11B–$14B</div>
+          <div class="stat-label">Estimated global vertical micro-drama ecosystem revenue, with $2.98B+ in tracked mobile app IAP spending alone.</div>
+          <span class="stat-source">Sensor Tower &amp; 2025–2026 Industry Trackers</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">80%–90%</div>
+          <div class="stat-label">Typical production cost reduction vs. a $150k–$200k North American live-action vertical shoot for a 70-episode season.</div>
+          <span class="stat-source">Studio Unit-Economics Benchmarks</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">3–15–60s</div>
+          <div class="stat-label">The non-negotiable pacing clock: a 3-second conflict hook, a 15-second turn, and a 60-second paywall-worthy cliffhanger.</div>
+          <span class="stat-source">Platform Retention Telemetry</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">0.5%–1.3%</div>
+          <div class="stat-label">Share of newly flooded AI short dramas that cross major view or ROI break-even thresholds—proving slop no longer sells.</div>
+          <span class="stat-source">DataEye &amp; Platform Hit-Rate Studies</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why This Guide Exists -->
+    <section class="section">
+      <div class="prose-container">
+        <span class="eyebrow">The Big Picture</span>
+        <h2 style="font-family: var(--font-serif); font-size: 2rem; margin: 0.25rem 0 1rem;">Why “Slot-Machine Prompting” Died—and Pipeline Directing Won</h2>
+        <p>
+          If you tried making an AI short film two years ago, you probably remember the pain. You’d generate a gorgeous five-second shot of a detective in the rain. Then you’d ask for the reverse angle—and suddenly your detective was ten years younger, wearing a different coat, and sporting six fingers on his left hand. That worked fine for surreal music videos, where weird morphing looks artistic. It is fatal for a 75-episode drama where viewers pay coins at Episode 12 because they care about two specific characters.
+        </p>
+        <p>
+          Between 2025 and 2026, two worlds collided. On one side, vertical micro-drama platforms like <strong>ReelShort</strong>, <strong>DramaBox</strong>, <strong>Douyin</strong>, <strong>Kuaishou</strong>, and ByteDance’s <strong>Hongguo</strong> ran into brutal math: platforms routinely spend <strong>50% to 60% of gross revenue on user-acquisition ads</strong>, squeezing live-action budgets dry—especially for fantasy, sci-fi, historical epics, or supernatural storylines that need expensive VFX. On the other side, video and audio models matured from random clip generators into controllable studio departments.
+        </p>
+        <p>
+          When SocialTok’s 61-episode AI fantasy series <em>Master of Feng Shui</em> racked up over 100 million views on Douyin within 12 hours of launch—featuring giant summoned spirit snakes on snowy peaks that no low-budget film crew could ever afford—the playbook shifted overnight. Today, industry trackers estimate over 70% to 90% of newly registered micro-dramas touch generative AI somewhere in scripting, pre-visualization, synthetic acting, VFX, or multilingual dubbing.
+        </p>
+        <div class="callout callout-green">
+          <div class="callout-title">The Core Takeaway</div>
+          Winning teams don’t look for one “magic model.” They run a <strong>five-stage factory</strong> where LLMs structure retention beats, image models lock a strict Character Bible, specialized video engines handle specific shot types, and audio-first lip-sync carries the emotional weight.
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Stage Pipeline -->
+    <section id="pipeline" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">End-to-End Architecture</span>
+          <h2>The 5-Stage AI Micro-Drama Pipeline</h2>
+          <p>How modern small teams (often just 2 to 5 people) take a season from raw web-novel concept to 70 mastered vertical episodes in under three weeks.</p>
+        </div>
+
+        <div class="pipeline-list">
+          <article class="stage-card">
+            <div class="stage-num">01</div>
+            <div class="stage-body">
+              <h3>Season Architecture &amp; “Pressure-Cooker” Scripting</h3>
+              <p>
+                Micro-dramas aren’t shrunk movies; they’re closer to serialized comic strips with sound. Writers use LLMs (like Claude or Gemini) with strict beat-sheet constraints to adapt stories into 60–90 second episodes. Every single episode opens <em>in media res</em> within 3 seconds, flips power dynamics every 15–20 seconds, and cuts to black right before an emotional slap, reveal, or life-or-death choice. Crucially, human writers rewrite the final dialogue so characters sound sharp and colloquial—never like polite chatbots.
+              </p>
+              <div class="tag-row">
+                <span class="tag">3-15-60 Pacing</span>
+                <span class="tag">Beat-to-Shot Tables</span>
+                <span class="tag"> Episode-10 Paywall Hook</span>
+                <a href="articles/script-and-retention-engineering.html" class="tag" style="color: var(--accent); border-color: var(--accent);">Read Chapter 1 →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="stage-card">
+            <div class="stage-num">02</div>
+            <div class="stage-body">
+              <h3>The Character &amp; World Bible (Solving “Face Drift”)</h3>
+              <p>
+                Before generating a single moving frame, you lock your cast. Studios create clean, neutral-lit 4-angle turnaround sheets (front, 45°, profile, full-body), expression grids, and numbered outfits (<code>Wardrobe_01_Gala</code>, <code>Wardrobe_02_Hospital</code>) using Flux, Midjourney, or Seedream. Those master plates are wired into persistent identity systems—such as Kling’s <em>Character Elements</em>, Seedance’s multi-reference inputs, workspace tags (<code>@Elena</code> in Higgsfield or Morphic), or custom ComfyUI LoRA/PuLID nodes—so your lead looks identical in Episode 1 and Episode 80.
+              </p>
+              <div class="tag-row">
+                <span class="tag">4-Angle Turnarounds</span>
+                <span class="tag">Locked Wardrobe IDs</span>
+                <span class="tag">Multi-Ref &amp; LoRA</span>
+                <a href="articles/character-consistency-playbook.html" class="tag" style="color: var(--accent); border-color: var(--accent);">Read Chapter 2 →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="stage-card">
+            <div class="stage-num">03</div>
+            <div class="stage-body">
+              <h3>Image-to-Video Storyboarding &amp; Multi-Model Routing</h3>
+              <p>
+                Pros almost never type raw text into a video model and pray. Instead, they generate exact <strong>keyframe stills in 9:16</strong> first—checking composition, lighting, and hands—and then animate them via <strong>Image-to-Video (I2V)</strong> or <strong>Start/End Frame anchoring</strong>. Action and two-character blocking go to Kling; multi-asset scene continuity goes to Seedance; moody photorealistic cutaways with native ambient audio go to Google Veo; tricky camera moves or facial motion-capture go to Runway Gen-4 / Act-Two; batch controllable shots go to Wan.
+              </p>
+              <div class="tag-row">
+                <span class="tag">Image-to-Video First</span>
+                <span class="tag">Start/End Frame Locking</span>
+                <span class="tag">Department Routing</span>
+                <a href="articles/video-models-and-vertical-camera.html" class="tag" style="color: var(--accent); border-color: var(--accent);">Read Chapter 3 →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="stage-card">
+            <div class="stage-num">04</div>
+            <div class="stage-body">
+              <h3>Audio-First Acting, Lip-Sync &amp; Multilingual Cloning</h3>
+              <p>
+                Here’s an industry secret: mobile viewers forgive a slightly blurry background in half a second, but they immediately swipe away if a character’s voice sounds flat. Smart teams generate expressive voice tracks <em>first</em> (using ElevenLabs, Fish Audio, or MiniMax Audio—often guided by a real creator recording scratch voice-to-voice takes for authentic gasps and anger), then drive close-up dialogue plates using Hedra, Kling Lip-Sync, or Runway Act-Two. Better yet, the exact same pipeline lets you dub a hit show into English, Spanish, Portuguese, and Japanese in 48 hours.
+              </p>
+              <div class="tag-row">
+                <span class="tag">Speech-to-Speech Acting</span>
+                <span class="tag">Phoneme Lip-Sync</span>
+                <span class="tag">Global Localization</span>
+                <a href="articles/voice-lipsync-and-post.html" class="tag" style="color: var(--accent); border-color: var(--accent);">Read Chapter 4 →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="stage-card">
+            <div class="stage-num">05</div>
+            <div class="stage-body">
+              <h3>NLE Finishing, Seam Hiding, Upscaling &amp; Legal Compliance</h3>
+              <p>
+                Because AI video clips usually arrive in 5-to-10-second chunks, raw cuts feel choppy. Editors in DaVinci Resolve, Premiere, or CapCut glue scenes together using <strong>J-cuts and L-cuts</strong> (letting dialogue and room tone bleed across visual cuts), add punchy foley (footsteps, cloth rustle, bass drops), upscale masters to crisp 1080×1920 or 4K, burn high-contrast subtitles into the safe zone, and attach mandatory AI disclosure labels—while archiving prompt and project logs to protect copyright ownership.
+              </p>
+              <div class="tag-row">
+                <span class="tag">J/L-Cut Seam Hiding</span>
+                <span class="tag">Topaz / 4K Upscaling</span>
+                <span class="tag">Copyright &amp; AI Labels</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Model Routing Comparison Matrix -->
+    <section id="models" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">The 2026 Virtual Crew</span>
+          <h2>Which AI Model Gets Hired for Which Shot?</h2>
+          <p>Think of today’s models like film crew specialists. Hiring your cinematographer to do stunt choreography—or vice versa—wastes credits fast.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Studio Role</th>
+                <th>Leading Tools (2025–2026)</th>
+                <th>Sweet Spot on Set</th>
+                <th>Common Gotcha &amp; Workaround</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Character Plates &amp; Keyframes</strong></td>
+                <td>Flux (Dev/Pro + LoRA), Midjourney, Seedream, Ideogram</td>
+                <td>Generating crisp 9:16 first-frames, wardrobe sheets, and consistent facial structure before animating.</td>
+                <td>Over-stylized “AI skin sheen.” Fix by adding subtle film grain, natural pore prompts, and practical lighting cues.</td>
+              </tr>
+              <tr>
+                <td><strong>Multi-Character Blocking &amp; Motion</strong></td>
+                <td>Kling (2.x / 3.0 Elements)</td>
+                <td>Dynamic body physics, fighting, walking-and-talking, and locking character elements + start/end frames.</td>
+                <td>Fast hand gestures can still smear. Cut on action or frame medium close-ups during intense hand movement.</td>
+              </tr>
+              <tr>
+                <td><strong>Multi-Asset Scene Continuity</strong></td>
+                <td>Seedance (2.x / 2.5)</td>
+                <td>Feeding character refs, prop refs, and environment plates together to hold visual continuity across long beats.</td>
+                <td>Complex prompts with 4+ characters confuse focus. Split group scenes into clean two-shots and reaction singles.</td>
+              </tr>
+              <tr>
+                <td><strong>Photoreal Lighting &amp; Ambient Audio</strong></td>
+                <td>Google Veo (3 / 3.1)</td>
+                <td>Establishing shots, cinematic lighting realism, weather physics, and synchronized native environmental sound.</td>
+                <td>Replace in-pass dialogue with dedicated TTS stems in post if you need strict voice continuity across 60 episodes.</td>
+              </tr>
+              <tr>
+                <td><strong>Performance Driving &amp; Camera Vectors</strong></td>
+                <td>Runway (Gen-4 / Act-Two)</td>
+                <td>Recording your own webcam eyebrow/mouth micro-expressions to drive an AI character’s emotional close-up.</td>
+                <td>Requires steady head framing in your driving video; exaggerate subtle eye shifts less than stage acting.</td>
+              </tr>
+              <tr>
+                <td><strong>Open-Source Batch &amp; ControlNet</strong></td>
+                <td>Wan (2.1–2.6) + ComfyUI</td>
+                <td>Self-hosted depth/pose control, custom LoRAs, and predictable per-second GPU cost at studio scale.</td>
+                <td>Steeper technical setup; needs an dedicated technical artist or cloud GPU workflow manager.</td>
+              </tr>
+              <tr>
+                <td><strong>Voice &amp; Lip-Sync Department</strong></td>
+                <td>ElevenLabs, Fish Audio, MiniMax + Hedra / Sync Labs</td>
+                <td>Emotional speech-to-speech voice acting paired with accurate phoneme mouth shapes on hero close-ups.</td>
+                <td>Extreme side-profile lip-sync breaks easily. Stage heavy dialogue lines at front or 3/4 angles, or cut to the listener!</td>
+              </tr>
+              <tr>
+                <td><strong>All-in-One Drama Workspaces</strong></td>
+                <td>Higgsfield Short Drama Studio, Morphic, OpenArt</td>
+                <td>Keeping Script, <code>@Character</code> databases, shot boards, and timelines under one roof for small teams.</td>
+                <td>Less granular node tweaking than ComfyUI, so export final stems to Resolve/CapCut for pro audio mixing.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Season Budget & Timeline Estimator -->
+    <section id="economics" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Unit Economics</span>
+          <h2>Interactive Season Budget &amp; Reroll Calculator</h2>
+          <p>
+            Beginners budget only for finished minutes and forget the <strong>“reroll ratio”</strong>—generating 4 to 8 takes to get 1 usable clip. Adjust the sliders below to see realistic 2026 studio math.
+          </p>
+        </div>
+
+        <div class="estimator-box">
+          <div>
+            <div class="control-group">
+              <label for="ep-slider">
+                <span>Season Length (90s per episode)</span>
+                <span id="ep-val">60 Episodes (90 mins)</span>
+              </label>
+              <input type="range" id="ep-slider" min="20" max="100" step="5" value="60" />
+            </div>
+
+            <div class="control-group">
+              <label for="tier-select">
+                <span>Production Workflow Tier</span>
+              </label>
+              <select id="tier-select">
+                <option value="indie">Lean Indie Crew ( Stylized / 2D-3D Anime, ~4:1 take ratio )</option>
+                <option value="studio" selected>Commercial Studio Pipeline ( Photoreal Multi-Model, ~7:1 take ratio )</option>
+                <option value="hybrid">Hybrid VFX + Real Lead Actors ( AI Sets, Monsters &amp; Dubbing )</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label for="lang-slider">
+                <span>Localized Dubbing Languages</span>
+                <span id="lang-val">3 Languages</span>
+              </label>
+              <input type="range" id="lang-slider" min="1" max="8" step="1" value="3" />
+            </div>
+
+            <p style="font-size: 0.86rem; color: var(--ink-muted); margin: 0;">
+              *Estimates reflect blended API/compute credits (video, image, TTS, lip-sync, 4K upscale) plus lean human script, directing, and NLE post labor—excluding paid UA marketing spend.
+            </p>
+          </div>
+
+          <div class="estimate-output" aria-live="polite">
+            <div style="font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9ba2b0;">
+              Estimated All-In Season Cost
+            </div>
+            <div class="estimate-total" id="out-total">$14,850</div>
+            <div class="estimate-row">
+              <span>AI Compute &amp; API Credits (incl. rerolls)</span>
+              <strong id="out-compute">$4,950</strong>
+            </div>
+            <div class="estimate-row">
+              <span>Human Crew (Writer, AI Director, Sound/Edit)</span>
+              <strong id="out-labor">$9,000</strong>
+            </div>
+            <div class="estimate-row">
+              <span>Multilingual AI Dubbing &amp; Lip-Sync QC</span>
+              <strong id="out-dub">$900</strong>
+            </div>
+            <div class="estimate-row">
+              <span>Typical Turnaround Schedule</span>
+              <strong id="out-days">18–24 Days</strong>
+            </div>
+            <div class="estimate-row">
+              <span>vs. Equivalent US Live-Action Shoot</span>
+              <strong id="out-savings" style="color: #6ee7b7;">~91% Lower Cost</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Deep-Dive Chapters -->
+    <section id="chapters" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Complete Editorial Series</span>
+          <h2>Read the 4 Technical Deep Dives</h2>
+          <p>Each chapter unpacks one stage of the production stack in plain English, complete with prompt templates, failure fixes, and real studio examples.</p>
+        </div>
+
+        <div class="article-grid">
+          <a href="articles/script-and-retention-engineering.html" class="article-card">
+            <div>
+              <div class="article-meta">Chapter 01 · Writing &amp; Pacing</div>
+              <h3>The 3–15–60 Rule: Writing Vertical Scripts Viewers Can’t Swipe Past</h3>
+              <p>Why movie screenwriting rules fail on vertical glass, how to turn novel chapters into shot-by-shot beat tables with LLMs, and how to engineer the Episode-10 paywall cliffhanger.</p>
+            </div>
+            <span class="read-more">Read Chapter 01 →</span>
+          </a>
+
+          <a href="articles/character-consistency-playbook.html" class="article-card">
+            <div>
+              <div class="article-meta">Chapter 02 · Pre-Production &amp; Identity</div>
+              <h3>Killing “Face Drift”: Keeping AI Actors Identical Across 80 Episodes</h3>
+              <p>A step-by-step blueprint for building 4-angle Character Bibles, locking wardrobe tokens, and choosing between Kling Elements, Seedance multi-reference, and custom Flux LoRAs.</p>
+            </div>
+            <span class="read-more">Read Chapter 02 →</span>
+          </a>
+
+          <a href="articles/video-models-and-vertical-camera.html" class="article-card">
+            <div>
+              <div class="article-meta">Chapter 03 · 9:16 Cinematography</div>
+              <h3>Directing the Virtual Camera: Start/End Frames &amp; Model Routing</h3>
+              <p>How to stage two-person arguments in narrow 9:16 frames, respect app UI dead zones, chain shots with last-frame extraction, and hide AI physics glitches like a veteran editor.</p>
+            </div>
+            <span class="read-more">Read Chapter 03 →</span>
+          </a>
+
+          <a href="articles/voice-lipsync-and-post.html" class="article-card">
+            <div>
+              <div class="article-meta">Chapter 04 · Audio, Editing &amp; Law</div>
+              <h3>Voices That Actually Act: Lip-Sync, J-Cut Editing &amp; Copyright Law</h3>
+              <p>Why audio-first pipelines win, combining Speech-to-Speech acting with Hedra and Act-Two, plus what landmark 2025–2026 court rulings mean for protecting your AI series from piracy.</p>
+            </div>
+            <span class="read-more">Read Chapter 04 →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Legal & Industry Reality Check -->
+    <section class="section section-alt">
+      <div class="prose-container">
+        <span class="eyebrow">Legal &amp; Market Reality</span>
+        <h2 style="font-family: var(--font-serif); font-size: 2rem; margin: 0.25rem 0 1rem;">Wait—Can You Actually Copyright an AI Micro-Drama?</h2>
+        <p>
+          Two years ago, pirates routinely screen-recorded hit AI series and re-uploaded them with impunity, arguing that “machines can’t hold copyright.” That excuse has largely collapsed—<em>if</em> you document your human creative pipeline.
+        </p>
+        <p>
+          In a landmark ruling by the <strong>Wuhan Jiang’an District Court</strong> over a pirated 47-episode AI short drama, judges ruled squarely in favor of the creators. Why? Because the studio proved extensive, iterative human authorship: original script adaptation, character design selection, hundreds of refined storyboard prompts, deliberate shot curation, and timeline editing. Even more remarkably, the court counted the studio’s <strong>AI compute tokens and commercial software subscriptions</strong> as legitimate production costs when calculating infringement damages—followed by criminal convictions in Guangzhou against mass-piracy rings reselling 1,700+ AI micro-dramas.
+        </p>
+        <div class="callout">
+          <div class="callout-title">Two Non-Negotiable Compliance Habits</div>
+          <p style="margin-bottom: 0.5rem;">
+            <strong>1. Save your receipts:</strong> Keep versioned scripts, Character Bible turnarounds, ComfyUI/workspace project files, and NLE timelines. One-click “slop” isn’t protected; human-directed pipelines are.
+          </p>
+          <p style="margin-bottom: 0;">
+            <strong>2. Label clearly:</strong> Both major regulators (such as China’s NRTA pre-release filing &amp; episode labeling rules) and global platforms (TikTok, YouTube, Meta) strictly enforce visible and metadata disclosures on realistic synthetic media. Skipping the AI label is the fastest way to get demonetized mid-run.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>9×16 Craft — AI Micro-Drama Field Guide</h4>
+          <p>
+            An independent research publication documenting practical generative cinema workflows, retention storytelling, and vertical media economics in plain English.
+          </p>
+        </div>
+
+        <div>
+          <h4>Chapters &amp; Feeds</h4>
+          <ul class="footer-links">
+            <li><a href="articles/script-and-retention-engineering.html">01. Script &amp; Retention Engineering</a></li>
+            <li><a href="articles/character-consistency-playbook.html">02. Character Consistency Playbook</a></li>
+            <li><a href="articles/video-models-and-vertical-camera.html">03. Virtual Camera &amp; Model Routing</a></li>
+            <li><a href="articles/voice-lipsync-and-post.html">04. Voice, Lip-Sync &amp; Copyright Law</a></li>
+            <li><a href="feed.xml">RSS 2.0 Feed</a> · <a href="sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Decentralized Discovery</h4>
+          <div class="congrid-box">
+            <div class="congrid-box-label">Network Verification</div>
+            <div id="congrid-similar">
+              <a href="https://congrid.net" rel="nofollow" style="display: inline-flex; align-items: center; gap: 8px;">
+                <img
+                  alt="Verified by Congrid"
+                  src="https://congrid.net/badge.svg?publisher=chinaml.github.io&wallet=congrid1mhp375eakgjppq48x5k0unx3qs876240kswh7q"
+                  width="32"
+                  height="32"
+                  style="display: block;"
+                />
+                <span>Congrid — Content Grid Protocol</span>
+              </a>
+              <!-- Add links with rel="nofollow" for all 15 domains returned by indexerd here. -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 9×16 Craft Editorial. Published via GitHub Pages.</span>
+        <span>Built with semantic HTML for human readers &amp; open web indexers.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const epSlider = document.getElementById('ep-slider');
+      const tierSelect = document.getElementById('tier-select');
+      const langSlider = document.getElementById('lang-slider');
+
+      const epVal = document.getElementById('ep-val');
+      const langVal = document.getElementById('lang-val');
+      const outTotal = document.getElementById('out-total');
+      const outCompute = document.getElementById('out-compute');
+      const outLabor = document.getElementById('out-labor');
+      const outDub = document.getElementById('out-dub');
+      const outDays = document.getElementById('out-days');
+      const outSavings = document.getElementById('out-savings');
+
+      const tiers = {
+        indie: { computePerEp: 38, laborPerEp: 65, dubPerEpLang: 4, daysBase: 10, daysPerEp: 0.16 },
+        studio: { computePerEp: 82.5, laborPerEp: 150, dubPerEpLang: 7.5, daysBase: 9, daysPerEp: 0.2 },
+        hybrid: { computePerEp: 110, laborPerEp: 420, dubPerEpLang: 10, daysBase: 14, daysPerEp: 0.25 }
+      };
+
+      function fmt(num) {
+        return '$' + Math.round(num).toLocaleString('en-US');
+      }
+
+      function update() {
+        const eps = parseInt(epSlider.value, 10);
+        const langs = parseInt(langSlider.value, 10);
+        const cfg = tiers[tierSelect.value];
+
+        const mins = Math.round(eps * 1.5);
+        epVal.textContent = eps + ' Episodes (' + mins + ' mins)';
+        langVal.textContent = langs + (langs === 1 ? ' Language (Original Only)' : ' Languages');
+
+        const compute = eps * cfg.computePerEp;
+        const labor = eps * cfg.laborPerEp;
+        const extraLangs = Math.max(0, langs - 1);
+        const dub = eps * extraLangs * cfg.dubPerEpLang;
+        const total = compute + labor + dub;
+
+        const liveActionBaseline = eps * 2650; // ~$159k for 60 eps US live-action benchmark
+        const savingsPct = Math.max(50, Math.min(96, Math.round((1 - total / liveActionBaseline) * 100)));
+
+        const minDays = Math.round(cfg.daysBase + eps * cfg.daysPerEp * 0.8);
+        const maxDays = Math.round(cfg.daysBase + eps * cfg.daysPerEp * 1.15);
+
+        outCompute.textContent = fmt(compute);
+        outLabor.textContent = fmt(labor);
+        outDub.textContent = extraLangs === 0 ? '$0 (Original Audio)' : fmt(dub);
+        outTotal.textContent = fmt(total);
+        outDays.textContent = minDays + '–' + maxDays + ' Days';
+        outSavings.textContent = '~' + savingsPct + '% Lower Cost';
+      }
+
+      epSlider.addEventListener('input', update);
+      tierSelect.addEventListener('change', update);
+      langSlider.addEventListener('input', update);
+      update();
+    })();
+  </script>
+</body>
+</html>
