@@ -120,6 +120,58 @@ a:hover {
   color: var(--accent);
 }
 
+/* Language Switcher & Bilingual Visibility */
+.lang-zh {
+  display: none !important;
+}
+
+html[data-lang="zh"] .lang-en {
+  display: none !important;
+}
+
+html[data-lang="zh"] .lang-zh {
+  display: block !important;
+}
+
+html[data-lang="zh"] span.lang-zh,
+html[data-lang="zh"] a.lang-zh,
+html[data-lang="zh"] strong.lang-zh {
+  display: inline !important;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-alt);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.lang-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.lang-btn:hover {
+  color: var(--ink);
+}
+
+.lang-btn.active {
+  background: var(--surface-dark);
+  color: #fff;
+}
+
 /* Layout Containers */
 .container {
   max-width: var(--max-w);

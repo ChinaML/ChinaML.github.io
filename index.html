@@ -12,6 +12,7 @@
   <link rel="canonical" href="https://chinaml.github.io/" />
   <link rel="alternate" type="application/rss+xml" title="9×16 Craft RSS Feed" href="https://chinaml.github.io/feed.xml" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="lang.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -21,11 +22,15 @@
         <span>9×16 Craft</span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#pipeline">5-Stage Pipeline</a>
-        <a href="#models">Model Routing</a>
-        <a href="#economics">Budget Estimator</a>
-        <a href="#chapters">Deep-Dive Chapters</a>
+        <a href="#pipeline"><span class="lang-en">5-Stage Pipeline</span><span class="lang-zh">五步工业管线</span></a>
+        <a href="#models"><span class="lang-en">Model Routing</span><span class="lang-zh">模型分工表</span></a>
+        <a href="#economics"><span class="lang-en">Budget Estimator</span><span class="lang-zh">成本测算器</span></a>
+        <a href="#chapters"><span class="lang-en">Deep-Dive Chapters</span><span class="lang-zh">四章深度拆解</span></a>
         <a href="feed.xml">RSS</a>
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">中文</button>
+        </div>
       </nav>
     </div>
   </header>
@@ -35,14 +40,28 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">2026 Industry Survey &amp; Field Guide</span>
-          <h1>How AI Micro-Dramas Are Actually Made</h1>
-          <p class="hero-lead">
-            Forget the hype about “typing one prompt and getting a Netflix show.” Real vertical AI short dramas—the 60-to-90-second cliffhanger series taking over phones—are built like assembly lines. Here is the complete, research-backed breakdown of what works, what breaks, and how studios ship 70 episodes in three weeks.
-          </p>
-          <div class="hero-actions">
-            <a href="#pipeline" class="btn btn-primary">Explore the 5-Stage Pipeline ↓</a>
-            <a href="#chapters" class="btn btn-secondary">Read the 4 Deep Dives</a>
+          <div class="lang-en">
+            <span class="eyebrow">2026 Industry Survey &amp; Field Guide</span>
+            <h1>How AI Micro-Dramas Are Actually Made</h1>
+            <p class="hero-lead">
+              Forget the hype about “typing one prompt and getting a Netflix show.” Real vertical AI short dramas—the 60-to-90-second cliffhanger series taking over phones—are built like assembly lines. Here is the complete, research-backed breakdown of what works, what breaks, and how studios ship 70 episodes in three weeks.
+            </p>
+            <div class="hero-actions">
+              <a href="#pipeline" class="btn btn-primary">Explore the 5-Stage Pipeline ↓</a>
+              <a href="#chapters" class="btn btn-secondary">Read the 4 Deep Dives</a>
+            </div>
+          </div>
+
+          <div class="lang-zh">
+            <span class="eyebrow">2026 行业调研与实战综述</span>
+            <h1>AI 短剧到底是怎么做出来的？</h1>
+            <p class="hero-lead">
+              别再信“输入一句话自动生成整部爽剧”的营销噱头了。真正能上线跑通商业闭环的竖屏 AI 短剧——那种每集 60 到 90 秒、让人忍不住付费解锁的连续剧——背后是一套高度标准化的数字流水线。本文结合最新行业数据与一线工作流，用大白话拆解小团队如何在三周内做出 70 集高一致性成片。
+            </p>
+            <div class="hero-actions">
+              <a href="#pipeline" class="btn btn-primary">查看五步制作管线 ↓</a>
+              <a href="#chapters" class="btn btn-secondary">阅读四篇深度章节</a>
+            </div>
           </div>
         </div>
 
@@ -51,19 +70,33 @@
           <div class="phone-mockup">
             <div class="phone-notch"></div>
             <div class="zone-eye-line">
-              <strong>TOP 30%–42%: ACTOR EYE LINE</strong>
-              Primary facial performance &amp; reaction zone
+              <span class="lang-en">
+                <strong>TOP 30%–42%: ACTOR EYE LINE</strong>
+                Primary facial performance &amp; reaction zone
+              </span>
+              <span class="lang-zh">
+                <strong>顶部 30%–42%：黄金眼神线</strong>
+                核心微表情与情绪反应安全区
+              </span>
             </div>
-            <div class="zone-ui-right">APP ICONS (DEAD ZONE)</div>
+            <div class="zone-ui-right">
+              <span class="lang-en">APP ICONS (DEAD ZONE)</span>
+              <span class="lang-zh">点赞评论栏（遮挡死区）</span>
+            </div>
             <div class="zone-subtitles">
-              “Wait—you signed the contract?!”
+              <span class="lang-en">“Wait—you signed the contract?!”</span>
+              <span class="lang-zh">“等等——那份协议你居然签了？！”</span>
             </div>
             <div class="zone-ui-bottom">
-              BOTTOM 20% CAPTION &amp; SCRUBBER OVERLAY
+              <span class="lang-en">BOTTOM 20% CAPTION &amp; SCRUBBER OVERLAY</span>
+              <span class="lang-zh">底部 20% 剧名文案与进度条遮挡区</span>
             </div>
           </div>
-          <p class="phone-caption">
+          <p class="phone-caption lang-en">
             <strong>Rule #1 of vertical cinema:</strong> Roughly 28% of a 9:16 screen is eaten by TikTok, ReelShort, or Douyin buttons. Frame eyes high and keep subtitles above the bottom fifth.
+          </p>
+          <p class="phone-caption lang-zh">
+            <strong>竖屏构图铁律 #1：</strong>在抖音、ReelShort 或红果等 App 里，约 28% 的画面会被右侧图标和底部文案遮挡。人物视线必须偏上，字幕严禁贴底。
           </p>
         </div>
       </div>
@@ -71,33 +104,60 @@
 
     <!-- Key Research Metrics -->
     <section class="container" aria-label="Market Benchmarks">
-      <div class="stats-strip">
-        <div class="stat-card">
-          <div class="stat-value">$11B–$14B</div>
-          <div class="stat-label">Estimated global vertical micro-drama ecosystem revenue, with $2.98B+ in tracked mobile app IAP spending alone.</div>
-          <span class="stat-source">Sensor Tower &amp; 2025–2026 Industry Trackers</span>
+      <div class="lang-en">
+        <div class="stats-strip">
+          <div class="stat-card">
+            <div class="stat-value">$11B–$14B</div>
+            <div class="stat-label">Estimated global vertical micro-drama ecosystem revenue, with $2.98B+ in tracked mobile app IAP spending alone.</div>
+            <span class="stat-source">Sensor Tower &amp; 2025–2026 Industry Trackers</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">80%–90%</div>
+            <div class="stat-label">Typical production cost reduction vs. a $150k–$200k North American live-action vertical shoot for a 70-episode season.</div>
+            <span class="stat-source">Studio Unit-Economics Benchmarks</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">3–15–60s</div>
+            <div class="stat-label">The non-negotiable pacing clock: a 3-second conflict hook, a 15-second turn, and a 60-second paywall-worthy cliffhanger.</div>
+            <span class="stat-source">Platform Retention Telemetry</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">0.5%–1.3%</div>
+            <div class="stat-label">Share of newly flooded AI short dramas that cross major view or ROI break-even thresholds—proving slop no longer sells.</div>
+            <span class="stat-source">DataEye &amp; Platform Hit-Rate Studies</span>
+          </div>
         </div>
-        <div class="stat-card">
-          <div class="stat-value">80%–90%</div>
-          <div class="stat-label">Typical production cost reduction vs. a $150k–$200k North American live-action vertical shoot for a 70-episode season.</div>
-          <span class="stat-source">Studio Unit-Economics Benchmarks</span>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value">3–15–60s</div>
-          <div class="stat-label">The non-negotiable pacing clock: a 3-second conflict hook, a 15-second turn, and a 60-second paywall-worthy cliffhanger.</div>
-          <span class="stat-source">Platform Retention Telemetry</span>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value">0.5%–1.3%</div>
-          <div class="stat-label">Share of newly flooded AI short dramas that cross major view or ROI break-even thresholds—proving slop no longer sells.</div>
-          <span class="stat-source">DataEye &amp; Platform Hit-Rate Studies</span>
+      </div>
+
+      <div class="lang-zh">
+        <div class="stats-strip">
+          <div class="stat-card">
+            <div class="stat-value">$11B–$14B</div>
+            <div class="stat-label">全球微短剧生态预估总规模（2025–2026），仅海外与移动应用内购（IAP）用户实付就突破 29.8 亿美元。</div>
+            <span class="stat-source">Sensor Tower 与行业追踪报告</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">80%–90%</div>
+            <div class="stat-label">相比北美本土实拍一部 70 集竖屏剧（约 15万–20 万美元）的平均制作成本降幅，玄幻题材降幅更显著。</div>
+            <span class="stat-source">工作室单部经济模型对比</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">3–15–60秒</div>
+            <div class="stat-label">不可妥协的留存节拍器：前 3 秒冲突抓人、每 15 秒局势反转、第 60 秒留足付费悬念钩子。</div>
+            <span class="stat-source">平台完播率与划走率监测</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">0.5%–1.3%</div>
+            <div class="stat-label">海量涌入的 AI 短剧中真正跨过亿级播放或投流回本线的爆款比例——证明粗制滥造的“PPT 烂片”已无法变现。</div>
+            <span class="stat-source">DataEye 及平台爆款率统计</span>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Why This Guide Exists -->
     <section class="section">
-      <div class="prose-container">
+      <div class="prose-container lang-en">
         <span class="eyebrow">The Big Picture</span>
         <h2 style="font-family: var(--font-serif); font-size: 2rem; margin: 0.25rem 0 1rem;">Why “Slot-Machine Prompting” Died—and Pipeline Directing Won</h2>
         <p>
@@ -114,11 +174,29 @@
           Winning teams don’t look for one “magic model.” They run a <strong>five-stage factory</strong> where LLMs structure retention beats, image models lock a strict Character Bible, specialized video engines handle specific shot types, and audio-first lip-sync carries the emotional weight.
         </div>
       </div>
+
+      <div class="prose-container lang-zh">
+        <span class="eyebrow">行业演进真相</span>
+        <h2 style="font-family: var(--font-serif); font-size: 2rem; margin: 0.25rem 0 1rem;">为什么“摇老虎机式抽卡”死了，工业化管线赢了？</h2>
+        <p>
+          如果你两年前试过用 AI 做短片，一定对那种崩溃感记忆犹新：第一个 5 秒镜头里，淋雨的侦探眼神冷峻、质感拉满；结果切个反打镜头，侦探突然年轻了十岁，风衣变了颜色，左手还长出六根手指。这种画面漂移放在先锋 MV 里叫“迷幻艺术”，放在需要观众在第 12 集掏钱充值的 75 集连续剧里，就是直接劝退的灾难。
+        </p>
+        <p>
+          到了 2025–2026 年，两股趋势撞在了一起。一方面，<strong>ReelShort</strong>、<strong>DramaBox</strong>、<strong>抖音</strong>、<strong>快手星芒</strong>与<strong>红果短剧</strong>面临残酷的买量账本：头部平台往往要把 <strong>50%–60% 的流水砸回投流买量</strong>，留给实拍剧组的预算被极度压缩，尤其是玄幻修仙、末日科幻、志怪神话等重特效题材，实拍根本算不过账；另一方面，AI 视频与语音模型终于从“盲盒玩具”进化成了可控的虚拟片场部门。
+        </p>
+        <p>
+          当 61 集奇幻 AI 短剧《奇门遁甲/风水大师》类题材在抖音上线 12 小时狂揽破亿播放——画面里雪山斗法、巨蛇腾空，制作成本却不到传统特效剧的十分之一时，行业风向彻底变了。如今业内统计显示，新立项短剧中有 70%–90% 在剧本拆解、动态分镜、全 AI 生成、实拍特效融合或多语种出海配音环节深度接入了生成式 AI。
+        </p>
+        <div class="callout callout-green">
+          <div class="callout-title">一句话核心结论</div>
+          真正赚钱的团队早就不找什么“一键成片神仙模型”了，而是搭起<strong>五步数字制片厂</strong>：用大模型卡死留存节拍、用静态图像锁死《角色与场景资产圣经》、按镜头类型把戏分发给不同视频模型，最后用“声音先行”的表演级配音和剪辑把观众死死留在屏幕前。
+        </div>
+      </div>
     </section>
 
     <!-- 5-Stage Pipeline -->
     <section id="pipeline" class="section section-alt">
-      <div class="container">
+      <div class="container lang-en">
         <div class="section-header">
           <span class="eyebrow">End-to-End Architecture</span>
           <h2>The 5-Stage AI Micro-Drama Pipeline</h2>
@@ -136,7 +214,7 @@
               <div class="tag-row">
                 <span class="tag">3-15-60 Pacing</span>
                 <span class="tag">Beat-to-Shot Tables</span>
-                <span class="tag"> Episode-10 Paywall Hook</span>
+                <span class="tag">Episode-10 Paywall Hook</span>
                 <a href="articles/script-and-retention-engineering.html" class="tag" style="color: var(--accent); border-color: var(--accent);">Read Chapter 1 →</a>
               </div>
             </div>
@@ -206,11 +284,100 @@
           </article>
         </div>
       </div>
+
+      <div class="container lang-zh">
+        <div class="section-header">
+          <span class="eyebrow">全流程标准架构</span>
+          <h2>AI 短剧工业化五步管线</h2>
+          <p>看看如今成熟的 2–5 人精悍小团队，是如何在不到三周时间里把一部网文 IP 变成 70 集竖屏成片的。</p>
+        </div>
+
+        <div class="pipeline-list">
+          <article class="stage-card">
+            <div class="stage-num">01</div>
+            <div class="stage-body">
+              <h3>全季卡点架构与“高压锅式”剧本拆解</h3>
+              <p>
+                竖屏短剧不是把电影缩成小屏幕，它本质上是“带声音的动态条漫”。编剧用 Claude 或 Gemini 配合严格的节拍表（Beat Sheet），把网文拆成 60–90 秒一集：开场 3 秒直接切入冲突现场，每 15–20 秒翻转一次人物地位或信息差，第 60 秒准时卡在身份揭晓或巴掌落下前一秒黑屏。最关键的一步：人类编剧必须亲自朗读精修台词，砍掉 40% 的水词，绝不留半句“AI 翻译腔”。
+              </p>
+              <div class="tag-row">
+                <span class="tag">黄金 3-15-60 节奏</span>
+                <span class="tag">分镜级节拍表</span>
+                <span class="tag">第 10 集付费充值钩子</span>
+                <a href="articles/script-and-retention-engineering.html" class="tag" style="color: var(--accent); border-color: var(--accent);">阅读第 01 章 →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="stage-card">
+            <div class="stage-num">02</div>
+            <div class="stage-body">
+              <h3>角色与场景资产圣经（彻底解决“换脸漂移”）</h3>
+              <p>
+                在生成第一帧视频前，先像真人剧组定妆一样锁死演员库。团队用 Flux、Midjourney 或即梦 Seedream 在无色偏平光下生成四视图定妆照（正脸、45° 侧脸、正侧、全身）、表情矩阵以及编号服装卡（如 <code>Wardrobe_01_晚礼服</code>、<code>Wardrobe_02_病号服</code>），再接入可灵（Kling）多图主体参考、Seedance 多模态参考、Higgsfield/Morphic 的 <code>@角色ID</code>，或训练专属 Flux/Wan LoRA，保证主角从第 1 集演到第 80 集骨相纹丝不动。
+              </p>
+              <div class="tag-row">
+                <span class="tag">平光四视图定妆</span>
+                <span class="tag">服装编号锁死</span>
+                <span class="tag">多图参考与 LoRA</span>
+                <a href="articles/character-consistency-playbook.html" class="tag" style="color: var(--accent); border-color: var(--accent);">阅读第 02 章 →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="stage-card">
+            <div class="stage-num">03</div>
+            <div class="stage-body">
+              <h3>“先图后影”与多模型片场分工路由</h3>
+              <p>
+                成熟导演几乎从不直接“文生视频”赌运气，而是先以几分钱一张的成本抽好 <strong>9:16 静态首尾关键帧</strong>（检查好手部、构图和打光），再走<strong>图生视频（I2V）</strong>或<strong>首尾帧锚定（Start/End Frame）</strong>：双人肢体冲突与打戏派给可灵 Kling；多道具连续镜头派给 Seedance；光影氛围空镜与原生环境音派给 Google Veo；细腻微表情驱动派给 Runway Gen-4 / Act-Two；大批量姿态控制镜头则用开源 Wan + ComfyUI 跑批处理。
+              </p>
+              <div class="tag-row">
+                <span class="tag">图生视频优先</span>
+                <span class="tag">首尾帧精准控场</span>
+                <span class="tag">多模型按戏派单</span>
+                <a href="articles/video-models-and-vertical-camera.html" class="tag" style="color: var(--accent); border-color: var(--accent);">阅读第 03 章 →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="stage-card">
+            <div class="stage-num">04</div>
+            <div class="stage-body">
+              <h3>声音先行导戏、口型同步与 48 小时多语种出海</h3>
+              <p>
+                业内有句大实话：手机观众能容忍背景轻微涂抹，但绝不能忍受像电子说明书一样平淡的 AI 棒读。高手都采用<strong>“声音先行”</strong>流程：由一名真人导演对着麦克风录下带喘息、停顿和冷笑的草稿干声，用 ElevenLabs、Fish Audio 或 MiniMax 的<strong>语音转语音（STS）</strong>套上不同角色的专属音色，再用 Hedra、可灵对口型或 Act-Two 驱动近景面部。同一套工程还能在周末 48 小时内克隆出英、西、葡、日、印尼语版本同步出海。
+              </p>
+              <div class="tag-row">
+                <span class="tag">STS 真人导戏变声</span>
+                <span class="tag">音素级口型驱动</span>
+                <span class="tag">多语种一键出海</span>
+                <a href="articles/voice-lipsync-and-post.html" class="tag" style="color: var(--accent); border-color: var(--accent);">阅读第 04 章 →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="stage-card">
+            <div class="stage-num">05</div>
+            <div class="stage-body">
+              <h3>非线性精剪消除“5秒拼接感”、超分与版权合规</h3>
+              <p>
+                AI 视频往往是 5–10 秒一段，硬切很容易出现机械顿挫感。剪辑师在剪映或达芬奇里会把单镜头掐头去尾保留最稳的 2–3.5 秒，用 <strong>J-Cut / L-Cut（声音提前入画/延后出画）</strong>和贯穿全场的环境底噪把切点藏起来，叠加上衣料摩擦、脚步与重低音转场，经 Topaz 超分至高清竖屏后压制安全区字幕，最后打好平台强制 AI 标识并归档工程证据链以受著作权保护。
+              </p>
+              <div class="tag-row">
+                <span class="tag">J/L-Cut 无痕剪辑</span>
+                <span class="tag">4K 超分去伪影</span>
+                <span class="tag">版权确权与合规标识</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
     <!-- Model Routing Comparison Matrix -->
     <section id="models" class="section">
-      <div class="container">
+      <div class="container lang-en">
         <div class="section-header">
           <span class="eyebrow">The 2026 Virtual Crew</span>
           <h2>Which AI Model Gets Hired for Which Shot?</h2>
@@ -262,7 +429,7 @@
                 <td><strong>Open-Source Batch &amp; ControlNet</strong></td>
                 <td>Wan (2.1–2.6) + ComfyUI</td>
                 <td>Self-hosted depth/pose control, custom LoRAs, and predictable per-second GPU cost at studio scale.</td>
-                <td>Steeper technical setup; needs an dedicated technical artist or cloud GPU workflow manager.</td>
+                <td>Steeper technical setup; needs a dedicated technical artist or cloud GPU workflow manager.</td>
               </tr>
               <tr>
                 <td><strong>Voice &amp; Lip-Sync Department</strong></td>
@@ -280,12 +447,83 @@
           </table>
         </div>
       </div>
+
+      <div class="container lang-zh">
+        <div class="section-header">
+          <span class="eyebrow">2026 虚拟剧组编制</span>
+          <h2>不同镜头该派给哪个模型拍？</h2>
+          <p>把当下的主流模型当成剧组里的不同工种：让武术指导去调灯光、或者让摄影师去替身跳楼，只会白白烧掉你的算力积分。</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>剧组工种</th>
+                <th>主流工具栈（2025–2026）</th>
+                <th>最擅长的片场戏份</th>
+                <th>常见翻车点与避坑方案</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>定妆照与首尾关键帧</strong></td>
+                <td>Flux (Dev/Pro + LoRA)、Midjourney、即梦 Seedream、Ideogram</td>
+                <td>在生成视频前先出高清 9:16 首帧图、服装设定卡，低成本锁死骨相与构图。</td>
+                <td>容易出现“塑料磨皮感”。提示词需加入胶片颗粒、自然毛孔质感与真实物理主光源。</td>
+              </tr>
+              <tr>
+                <td><strong>肢体动作与双人调度</strong></td>
+                <td>可灵 Kling（2.x / 3.0 主体参考）</td>
+                <td>大幅度动作物理惯性、武打抓手、边走边聊，配合首尾帧控制极稳。</td>
+                <td>快速挥手时偶发手指残影。剪辑时在动作顶点切镜，或用中近景规避复杂手部特写。</td>
+              </tr>
+              <tr>
+                <td><strong>多资产长镜头连贯性</strong></td>
+                <td>字节 Seedance（2.x / 2.5）</td>
+                <td>同时喂入人物、专属道具和场景参考图，确保跨镜头道具与布景不变形。</td>
+                <td>同框超过 4 人容易注意力跑偏。群戏务必拆成“双人纵深关系镜 + 单人反应特写”。</td>
+              </tr>
+              <tr>
+                <td><strong>电影级光影与原生音效</strong></td>
+                <td>Google Veo（3 / 3.1）</td>
+                <td>城市雨夜等高质感空镜、真实体积光物理反射，以及开箱即用的同步环境音。</td>
+                <td>跨 60 集长剧时，建议后期替换为统一 TTS 角色干声，避免单镜头直出音色轻微浮动。</td>
+              </tr>
+              <tr>
+                <td><strong>真人微表情动捕与运镜</strong></td>
+                <td>Runway（Gen-4 / Act-Two）</td>
+                <td>导演对着手机演一段“眼眶微红强忍冷笑”，直接把微表情迁移到 AI 角色特写上。</td>
+                <td>实拍参考视频头部晃动不宜过大；眼神收敛演法比夸张五官乱飞更自然。</td>
+              </tr>
+              <tr>
+                <td><strong>开源批处理与精准控制</strong></td>
+                <td>通义万相 Wan（2.1–2.6）+ ComfyUI</td>
+                <td>私有化部署骨骼姿态（Pose）/深度控制、自训 LoRA，适合大批量控成本跑量。</td>
+                <td>节点搭建门槛较高，团队最好配一名熟悉云端 GPU 与工作流封装的技术美术（TA）。</td>
+              </tr>
+              <tr>
+                <td><strong>配音表演与口型同步组</strong></td>
+                <td>ElevenLabs、Fish Audio、MiniMax + Hedra / Sync Labs</td>
+                <td>高情绪张力的语音转语音（STS）对白，搭配近景特写的精准唇齿音素口型。</td>
+                <td>90° 纯侧面大张嘴对口型极易崩坏。重头台词尽量给正脸或 45° 斜侧脸，或切听者反应！</td>
+              </tr>
+              <tr>
+                <td><strong>一站式短剧制片工作台</strong></td>
+                <td>Higgsfield Short Drama Studio、Morphic、OpenArt</td>
+                <td>把剧本拆解、<code>@角色资产库</code>、故事板与时间线整合在一个界面，极度适合小团队。</td>
+                <td>底层微调自由度不如 ComfyUI，最终成片建议导出分轨进达芬奇/剪映做精细混音。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <!-- Interactive Season Budget & Timeline Estimator -->
     <section id="economics" class="section section-alt">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header lang-en">
           <span class="eyebrow">Unit Economics</span>
           <h2>Interactive Season Budget &amp; Reroll Calculator</h2>
           <p>
@@ -293,11 +531,22 @@
           </p>
         </div>
 
+        <div class="section-header lang-zh">
+          <span class="eyebrow">单剧成本模型</span>
+          <h2>互动式全季预算与“抽卡率”计算器</h2>
+          <p>
+            新手算账只按成片分钟数算，却忘了最烧钱的<strong>“废片抽卡比（Reroll Ratio）”</strong>——平均生成 4 到 8 条素材才能挑出 1 条能用的镜头。拖动下方滑块查看 2026 真实制片账本。
+          </p>
+        </div>
+
         <div class="estimator-box">
           <div>
             <div class="control-group">
               <label for="ep-slider">
-                <span>Season Length (90s per episode)</span>
+                <span>
+                  <span class="lang-en">Season Length (90s per episode)</span>
+                  <span class="lang-zh">全季集数（按单集 90 秒计）</span>
+                </span>
                 <span id="ep-val">60 Episodes (90 mins)</span>
               </label>
               <input type="range" id="ep-slider" min="20" max="100" step="5" value="60" />
@@ -305,51 +554,74 @@
 
             <div class="control-group">
               <label for="tier-select">
-                <span>Production Workflow Tier</span>
+                <span class="lang-en">Production Workflow Tier</span>
+                <span class="lang-zh">制作规格与管线档位</span>
               </label>
               <select id="tier-select">
-                <option value="indie">Lean Indie Crew ( Stylized / 2D-3D Anime, ~4:1 take ratio )</option>
-                <option value="studio" selected>Commercial Studio Pipeline ( Photoreal Multi-Model, ~7:1 take ratio )</option>
-                <option value="hybrid">Hybrid VFX + Real Lead Actors ( AI Sets, Monsters &amp; Dubbing )</option>
+                <option value="indie" data-en="Lean Indie Crew ( Stylized / 2D-3D Anime, ~4:1 take ratio )" data-zh="轻量独立团队（漫剧 / 风格化动画，约 4:1 抽卡比）">Lean Indie Crew ( Stylized / 2D-3D Anime, ~4:1 take ratio )</option>
+                <option value="studio" selected data-en="Commercial Studio Pipeline ( Photoreal Multi-Model, ~7:1 take ratio )" data-zh="商业精品全 AI 管线（写实风多模型协同，约 7:1 抽卡比）">Commercial Studio Pipeline ( Photoreal Multi-Model, ~7:1 take ratio )</option>
+                <option value="hybrid" data-en="Hybrid VFX + Real Lead Actors ( AI Sets, Monsters &amp; Dubbing )" data-zh="真人实拍 + AI 重特效混合制片（实拍主演 + AI 奇幻场景/异兽）">Hybrid VFX + Real Lead Actors ( AI Sets, Monsters &amp; Dubbing )</option>
               </select>
             </div>
 
             <div class="control-group">
               <label for="lang-slider">
-                <span>Localized Dubbing Languages</span>
+                <span>
+                  <span class="lang-en">Localized Dubbing Languages</span>
+                  <span class="lang-zh">多语种出海译制数量</span>
+                </span>
                 <span id="lang-val">3 Languages</span>
               </label>
               <input type="range" id="lang-slider" min="1" max="8" step="1" value="3" />
             </div>
 
-            <p style="font-size: 0.86rem; color: var(--ink-muted); margin: 0;">
+            <p class="lang-en" style="font-size: 0.86rem; color: var(--ink-muted); margin: 0;">
               *Estimates reflect blended API/compute credits (video, image, TTS, lip-sync, 4K upscale) plus lean human script, directing, and NLE post labor—excluding paid UA marketing spend.
+            </p>
+            <p class="lang-zh" style="font-size: 0.86rem; color: var(--ink-muted); margin: 0;">
+              *测算包含综合算力与 API 积分（生图、生视频抽卡损耗、配音、对口型、4K 超分）及精简人工（剧本精修、AI 导演抽卡、后期混音剪辑），不含平台投流买量费用。
             </p>
           </div>
 
           <div class="estimate-output" aria-live="polite">
             <div style="font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9ba2b0;">
-              Estimated All-In Season Cost
+              <span class="lang-en">Estimated All-In Season Cost</span>
+              <span class="lang-zh">全季预估综合制作成本（美元）</span>
             </div>
             <div class="estimate-total" id="out-total">$14,850</div>
             <div class="estimate-row">
-              <span>AI Compute &amp; API Credits (incl. rerolls)</span>
+              <span>
+                <span class="lang-en">AI Compute &amp; API Credits (incl. rerolls)</span>
+                <span class="lang-zh">AI 算力与模型积分（含废片抽卡损耗）</span>
+              </span>
               <strong id="out-compute">$4,950</strong>
             </div>
             <div class="estimate-row">
-              <span>Human Crew (Writer, AI Director, Sound/Edit)</span>
+              <span>
+                <span class="lang-en">Human Crew (Writer, AI Director, Sound/Edit)</span>
+                <span class="lang-zh">核心主创人力（编剧 / AI 导演 / 后期精剪）</span>
+              </span>
               <strong id="out-labor">$9,000</strong>
             </div>
             <div class="estimate-row">
-              <span>Multilingual AI Dubbing &amp; Lip-Sync QC</span>
+              <span>
+                <span class="lang-en">Multilingual AI Dubbing &amp; Lip-Sync QC</span>
+                <span class="lang-zh">多语种克隆配音与口型质检</span>
+              </span>
               <strong id="out-dub">$900</strong>
             </div>
             <div class="estimate-row">
-              <span>Typical Turnaround Schedule</span>
+              <span>
+                <span class="lang-en">Typical Turnaround Schedule</span>
+                <span class="lang-zh">标准交付周期</span>
+              </span>
               <strong id="out-days">18–24 Days</strong>
             </div>
             <div class="estimate-row">
-              <span>vs. Equivalent US Live-Action Shoot</span>
+              <span>
+                <span class="lang-en">vs. Equivalent US Live-Action Shoot</span>
+                <span class="lang-zh">对比同等体量北美实拍剧组</span>
+              </span>
               <strong id="out-savings" style="color: #6ee7b7;">~91% Lower Cost</strong>
             </div>
           </div>
@@ -359,7 +631,7 @@
 
     <!-- 4 Deep-Dive Chapters -->
     <section id="chapters" class="section">
-      <div class="container">
+      <div class="container lang-en">
         <div class="section-header">
           <span class="eyebrow">Complete Editorial Series</span>
           <h2>Read the 4 Technical Deep Dives</h2>
@@ -404,11 +676,57 @@
           </a>
         </div>
       </div>
+
+      <div class="container lang-zh">
+        <div class="section-header">
+          <span class="eyebrow">四章完整专题</span>
+          <h2>深入阅读四大核心环节实战拆解</h2>
+          <p>每一章聚焦流水线上的一个关键难题，把提示词公式、翻车抢救技巧与真实案例一次讲透。</p>
+        </div>
+
+        <div class="article-grid">
+          <a href="articles/script-and-retention-engineering.html" class="article-card">
+            <div>
+              <div class="article-meta">第 01 章 · 剧本与留存工程</div>
+              <h3>黄金 3–15–60 法则：写出让人划不走的竖屏短剧剧本</h3>
+              <p>为什么传统电影编剧思维在手机端一败涂地？如何用大模型做“三轮人机协同改稿”，以及怎样精准设计第 10 集付费充值卡点。</p>
+            </div>
+            <span class="read-more">阅读第 01 章 →</span>
+          </a>
+
+          <a href="articles/character-consistency-playbook.html" class="article-card">
+            <div>
+              <div class="article-meta">第 02 章 · 角色与场景一致性</div>
+              <h3>终结“换脸漂移”：如何让 AI 演员连演 80 集不穿帮</h3>
+              <p>从 5600K 平光四视图定妆照、服装编号锁死，到可灵主体参考、Seedance 多图参考与自训 Flux LoRA 的三档选型实操。</p>
+            </div>
+            <span class="read-more">阅读第 02 章 →</span>
+          </a>
+
+          <a href="articles/video-models-and-vertical-camera.html" class="article-card">
+            <div>
+              <div class="article-meta">第 03 章 · 9:16 竖屏镜头调度</div>
+              <h3>导演虚拟摄影机：首尾帧控场与五大视频模型分工</h3>
+              <p>如何在窄长的 9:16 画幅里用“前后纵深”代替左右站位、避开 App 遮挡死区、用首尾帧锁死动作轨迹并自然规避物理穿帮。</p>
+            </div>
+            <span class="read-more">阅读第 03 章 →</span>
+          </a>
+
+          <a href="articles/voice-lipsync-and-post.html" class="article-card">
+            <div>
+              <div class="article-meta">第 04 章 · 配音、精剪与版权法</div>
+              <h3>让声音真正“演”起来：对口型、J-Cut 剪辑与版权护城河</h3>
+              <p>详解 STS 真人导戏变声流、口型同步三大铁律、消除 5 秒机械拼接感的剪辑手法，以及武汉法院 AI 短剧维权胜诉案的合规启示。</p>
+            </div>
+            <span class="read-more">阅读第 04 章 →</span>
+          </a>
+        </div>
+      </div>
     </section>
 
     <!-- Legal & Industry Reality Check -->
     <section class="section section-alt">
-      <div class="prose-container">
+      <div class="prose-container lang-en">
         <span class="eyebrow">Legal &amp; Market Reality</span>
         <h2 style="font-family: var(--font-serif); font-size: 2rem; margin: 0.25rem 0 1rem;">Wait—Can You Actually Copyright an AI Micro-Drama?</h2>
         <p>
@@ -427,6 +745,26 @@
           </p>
         </div>
       </div>
+
+      <div class="prose-container lang-zh">
+        <span class="eyebrow">法律与商业现实</span>
+        <h2 style="font-family: var(--font-serif); font-size: 2rem; margin: 0.25rem 0 1rem;">慢着——AI 做出来的短剧，真能受著作权保护吗？</h2>
+        <p>
+          两年前，不少搬运号肆无忌惮地录屏盗版爆款 AI 短剧，理由是“机器生成的东西没有版权”。但在 2025–2026 年的一系列标杆判例之后，只要你保留了完整的人类创作证据链，这个借口已经彻底行不通了。
+        </p>
+        <p>
+          在备受关注的<strong>武汉市江岸区人民法院 47 集 AI 短剧著作权侵权案</strong>中，法院明确判决制作方胜诉：因为团队证明了从剧本改编、角色定妆筛选、数百次分镜提示词迭代、废片择优到后期配音剪辑的全过程凝聚了高度个性化的人类智力投入。更值得关注的是，法院在核定赔偿额时，明确将团队支出的<strong>算力 Token 消耗与商业 AI 软件会员费</strong>纳入合理制片成本；随后广州等地法院也对批量盗录倒卖 1,700 余部 AI 短剧的团伙作出了刑事判罚。
+        </p>
+        <div class="callout">
+          <div class="callout-title">两条绝对不能省的合规习惯</div>
+          <p style="margin-bottom: 0.5rem;">
+            <strong>1. 全程留存创作底稿：</strong>妥善归档带时间戳的剧本修改稿、角色四视图、提示词迭代记录与剪映/达芬奇工程文件。“一键生成的垃圾片”不受保护，有人类导演意志的工程结晶才受法律保护。
+          </p>
+          <p style="margin-bottom: 0;">
+            <strong>2. 严格执行 AI 生成标识：</strong>无论是国内广电总局（NRTA）的微短剧备案与逐集显著提示要求，还是 TikTok、YouTube、ReelShort 的合成媒体元数据披露规则，漏标 AI 声明都是导致剧集半途下架断流的高危雷区。
+          </p>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -434,27 +772,62 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h4>9×16 Craft — AI Micro-Drama Field Guide</h4>
-          <p>
+          <h4>
+            <span class="lang-en">9×16 Craft — AI Micro-Drama Field Guide</span>
+            <span class="lang-zh">9×16 Craft — AI 短剧制作实战指南</span>
+          </h4>
+          <p class="lang-en">
             An independent research publication documenting practical generative cinema workflows, retention storytelling, and vertical media economics in plain English.
+          </p>
+          <p class="lang-zh">
+            一份专注于生成式影视工业管线、竖屏留存叙事学与微短剧商业模型的独立调研刊物。
           </p>
         </div>
 
         <div>
-          <h4>Chapters &amp; Feeds</h4>
+          <h4>
+            <span class="lang-en">Chapters &amp; Feeds</span>
+            <span class="lang-zh">章节导航与订阅</span>
+          </h4>
           <ul class="footer-links">
-            <li><a href="articles/script-and-retention-engineering.html">01. Script &amp; Retention Engineering</a></li>
-            <li><a href="articles/character-consistency-playbook.html">02. Character Consistency Playbook</a></li>
-            <li><a href="articles/video-models-and-vertical-camera.html">03. Virtual Camera &amp; Model Routing</a></li>
-            <li><a href="articles/voice-lipsync-and-post.html">04. Voice, Lip-Sync &amp; Copyright Law</a></li>
+            <li>
+              <a href="articles/script-and-retention-engineering.html">
+                <span class="lang-en">01. Script &amp; Retention Engineering</span>
+                <span class="lang-zh">01. 剧本与留存工程</span>
+              </a>
+            </li>
+            <li>
+              <a href="articles/character-consistency-playbook.html">
+                <span class="lang-en">02. Character Consistency Playbook</span>
+                <span class="lang-zh">02. 角色一致性实战手册</span>
+              </a>
+            </li>
+            <li>
+              <a href="articles/video-models-and-vertical-camera.html">
+                <span class="lang-en">03. Virtual Camera &amp; Model Routing</span>
+                <span class="lang-zh">03. 虚拟摄影机与模型路由</span>
+              </a>
+            </li>
+            <li>
+              <a href="articles/voice-lipsync-and-post.html">
+                <span class="lang-en">04. Voice, Lip-Sync &amp; Copyright Law</span>
+                <span class="lang-zh">04. 配音、口型与版权合规</span>
+              </a>
+            </li>
             <li><a href="feed.xml">RSS 2.0 Feed</a> · <a href="sitemap.xml">XML Sitemap</a></li>
           </ul>
         </div>
 
         <div>
-          <h4>Decentralized Discovery</h4>
+          <h4>
+            <span class="lang-en">Decentralized Discovery</span>
+            <span class="lang-zh">去中心化内容网络验证</span>
+          </h4>
           <div class="congrid-box">
-            <div class="congrid-box-label">Network Verification</div>
+            <div class="congrid-box-label">
+              <span class="lang-en">Network Verification</span>
+              <span class="lang-zh">Congrid 节点验证徽章</span>
+            </div>
             <div id="congrid-similar">
               <a href="https://congrid.net" rel="nofollow" style="display: inline-flex; align-items: center; gap: 8px;">
                 <img
@@ -473,8 +846,14 @@
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 9×16 Craft Editorial. Published via GitHub Pages.</span>
-        <span>Built with semantic HTML for human readers &amp; open web indexers.</span>
+        <span>
+          <span class="lang-en">© 2026 9×16 Craft Editorial. Published via GitHub Pages.</span>
+          <span class="lang-zh">© 2026 9×16 Craft 编辑部 · 基于 GitHub Pages 发布。</span>
+        </span>
+        <span>
+          <span class="lang-en">Built with semantic HTML for human readers &amp; open web indexers.</span>
+          <span class="lang-zh">默认英文呈现，支持右上角一键切换中文阅读。</span>
+        </span>
       </div>
     </div>
   </footer>
@@ -504,14 +883,36 @@
         return '$' + Math.round(num).toLocaleString('en-US');
       }
 
+      function currentLang() {
+        return document.documentElement.getAttribute('data-lang') === 'zh' ? 'zh' : 'en';
+      }
+
+      function syncSelectOptions(isZh) {
+        const opts = tierSelect.querySelectorAll('option');
+        opts.forEach(function (opt) {
+          const text = opt.getAttribute(isZh ? 'data-zh' : 'data-en');
+          if (text) opt.textContent = text;
+        });
+      }
+
       function update() {
+        const isZh = currentLang() === 'zh';
+        syncSelectOptions(isZh);
+
         const eps = parseInt(epSlider.value, 10);
         const langs = parseInt(langSlider.value, 10);
         const cfg = tiers[tierSelect.value];
 
         const mins = Math.round(eps * 1.5);
-        epVal.textContent = eps + ' Episodes (' + mins + ' mins)';
-        langVal.textContent = langs + (langs === 1 ? ' Language (Original Only)' : ' Languages');
+        epVal.textContent = isZh
+          ? eps + ' 集（共 ' + mins + ' 分钟）'
+          : eps + ' Episodes (' + mins + ' mins)';
+
+        if (isZh) {
+          langVal.textContent = langs === 1 ? '1 种语言（仅原声）' : langs + ' 种语言';
+        } else {
+          langVal.textContent = langs + (langs === 1 ? ' Language (Original Only)' : ' Languages');
+        }
 
         const compute = eps * cfg.computePerEp;
         const labor = eps * cfg.laborPerEp;
@@ -519,7 +920,7 @@
         const dub = eps * extraLangs * cfg.dubPerEpLang;
         const total = compute + labor + dub;
 
-        const liveActionBaseline = eps * 2650; // ~$159k for 60 eps US live-action benchmark
+        const liveActionBaseline = eps * 2650;
         const savingsPct = Math.max(50, Math.min(96, Math.round((1 - total / liveActionBaseline) * 100)));
 
         const minDays = Math.round(cfg.daysBase + eps * cfg.daysPerEp * 0.8);
@@ -527,15 +928,22 @@
 
         outCompute.textContent = fmt(compute);
         outLabor.textContent = fmt(labor);
-        outDub.textContent = extraLangs === 0 ? '$0 (Original Audio)' : fmt(dub);
+        outDub.textContent = extraLangs === 0
+          ? (isZh ? '$0（仅原声）' : '$0 (Original Audio)')
+          : fmt(dub);
         outTotal.textContent = fmt(total);
-        outDays.textContent = minDays + '–' + maxDays + ' Days';
-        outSavings.textContent = '~' + savingsPct + '% Lower Cost';
+        outDays.textContent = isZh
+          ? minDays + '–' + maxDays + ' 天'
+          : minDays + '–' + maxDays + ' Days';
+        outSavings.textContent = isZh
+          ? '节省约 ' + savingsPct + '% 成本'
+          : '~' + savingsPct + '% Lower Cost';
       }
 
       epSlider.addEventListener('input', update);
       tierSelect.addEventListener('change', update);
       langSlider.addEventListener('input', update);
+      window.addEventListener('9x16:langchange', update);
       update();
     })();
   </script>
