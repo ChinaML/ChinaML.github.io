@@ -7,6 +7,7 @@
   <meta name="description" content="How AI short-drama studios keep synthetic actors looking identical across 80 episodes using 4-angle Character Bibles, Kling Elements, Seedance multi-reference, and Flux LoRAs." />
   <link rel="canonical" href="https://chinaml.github.io/articles/character-consistency-playbook.html" />
   <link rel="stylesheet" href="../styles.css" />
+  <script src="../lang.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -16,16 +17,20 @@
         <span>9×16 Craft</span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="../index.html">← Field Guide Home</a>
-        <a href="script-and-retention-engineering.html">01. Scripting</a>
-        <a href="character-consistency-playbook.html" class="active">02. Consistency</a>
-        <a href="video-models-and-vertical-camera.html">03. Camera</a>
-        <a href="voice-lipsync-and-post.html">04. Voice &amp; Law</a>
+        <a href="../index.html"><span class="lang-en">← Field Guide Home</span><span class="lang-zh">← 返回总览首页</span></a>
+        <a href="script-and-retention-engineering.html"><span class="lang-en">01. Scripting</span><span class="lang-zh">01. 剧本留存</span></a>
+        <a href="character-consistency-playbook.html" class="active"><span class="lang-en">02. Consistency</span><span class="lang-zh">02. 角色一致</span></a>
+        <a href="video-models-and-vertical-camera.html"><span class="lang-en">03. Camera</span><span class="lang-zh">03. 竖屏调度</span></a>
+        <a href="voice-lipsync-and-post.html"><span class="lang-en">04. Voice &amp; Law</span><span class="lang-zh">04. 配音与合规</span></a>
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">中文</button>
+        </div>
       </nav>
     </div>
   </header>
 
-  <article>
+  <article class="lang-en">
     <header class="article-header">
       <div class="prose-container">
         <span class="eyebrow">Chapter 02 · Pre-Production &amp; Identity Architecture</span>
@@ -71,7 +76,7 @@
 
       <h3>Path B: Unified Short-Drama Workspaces (Best for Small Writer-Director Teams)</h3>
       <p>
-        Purpose-built vertical studios like <strong>Higgsfield Short Drama Studio</strong>, <strong>Morphic</strong>, <strong>Google Flow</strong>, and <strong>OpenArt</strong> wrap identity locking behind clean <code>@CharacterName</code> tags (such as persistent character IDs). Once you register <code>@Elena</code> in your project’s Cast &amp; World library, typing <code>@Elena turns toward @Marcus in @ PenthouseLobby</code> automatically injects the right visual embeddings behind the scenes without manual node wiring.
+        Purpose-built vertical studios like <strong>Higgsfield Short Drama Studio</strong>, <strong>Morphic</strong>, <strong>Google Flow</strong>, and <strong>OpenArt</strong> wrap identity locking behind clean <code>@CharacterName</code> tags (such as persistent character IDs). Once you register <code>@Elena</code> in your project’s Cast &amp; World library, typing <code>@Elena turns toward @Marcus in @PenthouseLobby</code> automatically injects the right visual embeddings behind the scenes without manual node wiring.
       </p>
 
       <h3>Path C: Custom Flux / Wan LoRAs + PuLID in ComfyUI (Maximum Studio Control)</h3>
@@ -102,10 +107,95 @@ Pro Workflow:  Script → Generate 9:16 Keyframe Stills ($0.02/shot) → QC Face
     </div>
   </article>
 
+  <article class="lang-zh">
+    <header class="article-header">
+      <div class="prose-container">
+        <span class="eyebrow">第 02 章 · 前期美术与角色一致性架构</span>
+        <h1>终结“换脸漂移”：如何让 AI 演员连演 80 集不穿帮</h1>
+        <p class="article-subtitle">
+          没有什么比“主角切个镜头突然换了下巴”更容易让观众瞬间出戏了。这里为你拆解一线短剧工作室彻底攻克角色一致性的《资产圣经》标准流程。
+        </p>
+        <div class="byline">9×16 Craft 编辑部出品 · 约 10 分钟阅读</div>
+      </div>
+    </header>
+
+    <div class="prose prose-container">
+      <p>
+        咱们先说句大实话：早期 AI 短剧之所以在评论区被群嘲，十有八九栽在“连戏穿帮”上。特写镜头里反派戴着银丝眼镜冷笑，结果两秒后切到全景，眼镜融化成了金丝框，发际线往前挪了两厘米，酒红色领带还莫名其妙变成了藏青色。
+      </p>
+      <p>
+        观众看剧时虽然不会刻意数衬衫扣子，但人类大脑里有一块专门识别人脸的硬件区域（梭状回面孔区），对五官比例极其敏感。只要骨相漂移超过 10%，观众脑子里就会冒出一个问号：<em>“等一下，这人是刚才那个男主，还是他失散多年的弟弟？”</em> 一旦观众开始费脑子认人，情绪代入感当场归零。
+      </p>
+      <p>
+        今天成熟的 AI 短剧团队，早已不把一致性当成“靠提示词玄学碰运气”的问题，而是当成<strong>在渲染第 1 集之前就必须锁死的资产数据库工程</strong>。
+      </p>
+
+      <h2>1. 搭建《角色资产圣经》的四条铁律</h2>
+      <p>
+        回想一下真人剧组开机前的“定妆测试日”：演员站在中性灰背景布前，由场记摄影师拍下各个角度的定妆照。AI 制片厂在数字世界里1:1复刻了这一步：
+      </p>
+      <ul>
+        <li><strong>定妆底图严禁带环境色偏：</strong>千万别拿一张赛博霓虹夜景照当主角母版！一旦母版鼻梁上烤进了紫色霓虹光，等到第 14 集拍阳光明媚的早餐戏时，视频模型依然会固执地往主角脸上抹紫光。所有角色母版必须在 <strong>5600K 柔和棚拍平光 + 纯中性灰背景</strong>下生成。</li>
+        <li><strong>四视图标准定妆卡（Turnaround Sheet）：</strong>为每一位有名有姓的角色生成高清放大后的四视图：<em>纯正面近景</em>、<em>45° 斜侧面近景</em>（竖屏对话戏出镜率最高的主力角度）、<em>90° 正侧面轮廓</em>，以及<em>全身站姿设定图</em>。</li>
+        <li><strong>强辨识度记忆锚点：</strong>生图模型很容易陷入“审美同质化”，一口气给你生成五个长相几乎一模一样的“剑眉星目霸总”。务必给每个核心角色设计两个一眼就能认出的视觉锚点——比如左鬓一缕白发、琥珀色玳瑁眼镜、眉尾一道浅疤，或者一枚固定的古玉吊坠。</li>
+        <li><strong>服装资产独立编号：</strong>不要每次靠文字重新描述衣服，而是为角色的每套换装单独建全身资产卡（例如 <code>@陆沉_晚宴礼服</code>、<code>@陆沉_战术冲锋衣</code>、<code>@陆沉_病号服</code>），按场次直接调用对应参考图。</li>
+      </ul>
+
+      <h2>2. 锁死骨相的三档技术路线（按团队规模选型）</h2>
+      <p>
+        根据剧集集数与团队技术配置，2026 年主流工作室主要采用以下三套方案：
+      </p>
+
+      <h3>路线 A：原生多图主体参考模型（上手最快，适合 80% 团队）</h3>
+      <p>
+        以<strong>可灵 Kling（多图主体参考 Elements）</strong>和<strong>字节 Seedance（多模态统一参考槽位）</strong>为代表的新一代引擎，允许你同时上传角色的 2–4 张不同角度定妆照、1 张服装图和 1 张场景底图。当你输入<em>“角色 A 将文件夹重重拍在办公桌 B 上”</em>时，模型直接在潜空间中绑定这些参考张量。实操中，先用多图参考生出合格的静态关键帧，再喂进图生视频，就已经能达到相当扎实的商业播出水准。
+      </p>
+
+      <h3>路线 B：一站式短剧制片工作台（最适合编导一体小团队）</h3>
+      <p>
+        像 <strong>Higgsfield Short Drama Studio</strong>、<strong>Morphic</strong>、<strong>Google Flow</strong> 与 <strong>OpenArt</strong> 这类专为短剧打造的工作台，把复杂的底层特征绑定封装成了直观的 <code>@角色名</code> 标签。只要把角色四视图注册进项目资产库，后续写分镜时直接输入 <code>@林夏 在 @顶楼大堂 猛然回头看向 @陈默</code>，系统就会自动注入锁死的人脸与服装特征，省去了繁琐的节点连线。
+      </p>
+
+      <h3>路线 C：ComfyUI 自训 Flux / Wan LoRA + PuLID（百集长剧终极控制）</h3>
+      <p>
+        如果工作室要拍一部 80–100 集的精品大剧，或者想签约孵化一位跨多部剧反复出演的“专属虚拟艺人”，那么训练轻量级<strong>角色 LoRA</strong> 依然是天花板方案。用同一虚拟角色的 20–30 张多角度、多表情高清图，在云端显卡上花 30–60 分钟就能训出一个专属 Flux 图像 LoRA（或 Wan 视频 LoRA）。再配合 <strong>IP-Adapter</strong> 或 <strong>PuLID</strong> 面部骨相引导，哪怕主角在暴雨里嘶吼、痛哭、甚至跨越十年年龄妆，骨相还原度依然能稳在 99% 以上。
+      </p>
+
+      <div class="callout callout-green">
+        <div class="callout-title">制片人私藏捷径：别忘了锁死“空镜场景母版”！</div>
+        观众发现“卧室背景变了”的速度几乎和发现换脸一样快！如果反派办公室在全剧要出现十场戏，请提前生成<strong>三张无人空镜母版</strong>（全景建立镜、办公桌后正打、门口反打），后续所有场次全部基于这三张固定建筑底图做多图合成或参考生成，整部剧的空间真实感会瞬间提升一个档次。
+      </div>
+
+      <h2>3. 省钱十倍的铁律：“先锁静态分镜，再跑动态视频”</h2>
+      <p>
+        为什么很多新手一下午烧掉三千块钱视频积分，出来的脸还是崩的？因为他们在<strong>生视频环节修生图的 Bug</strong>！要知道抽一条 5 秒视频的算力成本是抽一张静态图的 10 到 30 倍！
+      </p>
+      <div class="code-card">
+烧钱翻车流：剧本 → 直接文生视频赌运气 → 脸歪了重抽 9 次视频（算力狂烧 $$$）
+专业省钱流：剧本 → 先出全集 16 张 9:16 静态关键帧（约 ¥0.15/张） → 拼成条漫质检五官手部与领带颜色 → 仅将合格静帧送入图生视频
+      </div>
+      <p>
+        当你把一整集的 16 张静态关键帧像连环画一样并排铺在屏幕上做完质检，哪里穿帮花两分钱局部重绘（Inpaint）修好，再开始动起来——你会发现做 AI 导演突然从“渡劫”变成了享受。
+      </p>
+
+      <p style="margin-top: 2.5rem;">
+        <a href="video-models-and-vertical-camera.html" class="btn btn-primary">下一章：第 03 章 — 导演虚拟摄影机与模型分工 →</a>
+      </p>
+    </div>
+  </article>
+
   <footer class="site-footer">
     <div class="container footer-bottom" style="padding-top: 0;">
-      <span><a href="../index.html" style="color: #fff;">← Back to 9×16 Craft Overview</a></span>
-      <span>Chapter 02 of 04 · AI Micro-Drama Production Survey</span>
+      <span>
+        <a href="../index.html" style="color: #fff;">
+          <span class="lang-en">← Back to 9×16 Craft Overview</span>
+          <span class="lang-zh">← 返回 9×16 Craft 总览首页</span>
+        </a>
+      </span>
+      <span>
+        <span class="lang-en">Chapter 02 of 04 · AI Micro-Drama Production Survey</span>
+        <span class="lang-zh">第 02 / 04 章 · AI 短剧制作方法综述</span>
+      </span>
     </div>
   </footer>
 </body>

@@ -7,6 +7,7 @@
   <meta name="description" content="Audio-first workflows for AI micro-dramas: Speech-to-Speech acting, Hedra &amp; Kling lip-sync, hiding 5-second AI seams with J-cuts, multilingual localization, and 2026 copyright law." />
   <link rel="canonical" href="https://chinaml.github.io/articles/voice-lipsync-and-post.html" />
   <link rel="stylesheet" href="../styles.css" />
+  <script src="../lang.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -16,16 +17,20 @@
         <span>9×16 Craft</span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="../index.html">← Field Guide Home</a>
-        <a href="script-and-retention-engineering.html">01. Scripting</a>
-        <a href="character-consistency-playbook.html">02. Consistency</a>
-        <a href="video-models-and-vertical-camera.html">03. Camera</a>
-        <a href="voice-lipsync-and-post.html" class="active">04. Voice &amp; Law</a>
+        <a href="../index.html"><span class="lang-en">← Field Guide Home</span><span class="lang-zh">← 返回总览首页</span></a>
+        <a href="script-and-retention-engineering.html"><span class="lang-en">01. Scripting</span><span class="lang-zh">01. 剧本留存</span></a>
+        <a href="character-consistency-playbook.html"><span class="lang-en">02. Consistency</span><span class="lang-zh">02. 角色一致</span></a>
+        <a href="video-models-and-vertical-camera.html"><span class="lang-en">03. Camera</span><span class="lang-zh">03. 竖屏调度</span></a>
+        <a href="voice-lipsync-and-post.html" class="active"><span class="lang-en">04. Voice &amp; Law</span><span class="lang-zh">04. 配音与合规</span></a>
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">中文</button>
+        </div>
       </nav>
     </div>
   </header>
 
-  <article>
+  <article class="lang-en">
     <header class="article-header">
       <div class="prose-container">
         <span class="eyebrow">Chapter 04 · Sound, Finishing &amp; Legal Playbook</span>
@@ -78,7 +83,7 @@ Amateur Cut: [Video A: 0–5s] | [Video B: 5–10s]
 
 Studio Cut:  [Video A: 0–3.8s] | [Video B (Reaction): 3.8–6.1s] | [Video C: 6.1–9.5s]
              [Ambient Room Tone + Rain Stem Continuous Across Entire Scene ------------]
-             [Character A LineStarts at 3.2s -----> bleeds over cut (L-Cut) ---------->]
+             [Character A Line Starts at 3.2s ----> bleeds over cut (L-Cut) ---------->]
       </div>
       <p>
         Trimming raw AI clips down to their best <strong>1.8 to 3.8 seconds</strong>, bridging every cut with continuous room tone, starting the next speaker’s sharp inhale 6 frames <em>before</em> cutting to their face (a classic <strong>J-cut</strong>), and layering crisp foley (footsteps, chair creaks, cloth movement, subtle sub-bass impacts) instantly dissolves the mechanical cadence of generative clips. Finish by running a clean upscale pass (such as Topaz Video AI or native 4K mastering) and placing bold, high-stroke 2-to-5-word kinetic captions strictly inside your vertical safe zone.
@@ -112,10 +117,105 @@ Studio Cut:  [Video A: 0–3.8s] | [Video B (Reaction): 3.8–6.1s] | [Video C: 
     </div>
   </article>
 
+  <article class="lang-zh">
+    <header class="article-header">
+      <div class="prose-container">
+        <span class="eyebrow">第 04 章 · 配音表演、后期精剪与版权护城河</span>
+        <h1>让声音真正“演”起来：对口型、J-Cut 剪辑与版权合规</h1>
+        <p class="article-subtitle">
+          在 6 英寸手机屏幕上，声音决定了观众对画质主观感受的 60%。来看看专业团队如何录出带哭腔和咬牙切齿感的 AI 台词、避开“橡胶嘴”恐怖谷、剪掉 5 秒机械感，并守住作品版权。
+        </p>
+        <div class="byline">9×16 Craft 编辑部出品 · 约 11 分钟阅读</div>
+      </div>
+    </header>
+
+    <div class="prose prose-container">
+      <p>
+        今晚你不妨做个小实验：把一部爆款短剧静音看三十秒，再把一部新手做的 AI 短剧打开声音听三十秒。你会立刻发现一个反直觉的定律：瘫在沙发上刷手机的观众，对远景轻微模糊的容忍度高得惊人——<strong>前提是台词里的颤抖、倒吸凉气、耳光落点以及第 58 秒骤然推起的配乐完全踩在情绪点上！</strong>
+      </p>
+      <p>
+        反过来，哪怕你的画面是满血 4K 渲染，只要男女主角一张嘴是那种字正腔圆、匀速礼貌的“有声书朗读腔”，整部剧的生命力在三秒内就会彻底垮掉。
+      </p>
+
+      <h2>1. 配音降维武器：用“语音转语音（STS）”替代纯文生音</h2>
+      <p>
+        往 ElevenLabs、Fish Audio 或 MiniMax 语音里直接粘贴文字点生成（TTS），用来念旁白解说完全够用；但遇到“先咬牙切齿地压低声音冷笑，停顿半拍，最后三个字猛然破音怒吼”的爆发戏，纯文字生成很难一次拿捏到位。
+      </p>
+      <p>
+        一线 AI 导演普遍采用<strong>语音转语音（Speech-to-Speech / 音色迁移）</strong>工作流：
+      </p>
+      <ol>
+        <li>由团队里的一名真人编导（哪怕只是躲在衣柜里对着几百块钱的 USB 麦克风），一人分饰多角把全集草稿干声演一遍——把冷笑、抢话、结巴、换气声的节奏 100% 演出来。</li>
+        <li>把每一句真人干声分别套上绑定给对应角色的专属合成音色模型（同一个小伙子的原声，可以无缝变成 60 岁威严老夫人、25 岁清冷女主和嗓音沙哑的老刑警）。</li>
+        <li>最终效果：既有 100% 真人戏剧张力与呼吸停顿，又有跨 80 集绝对统一、录音棚级干净的多角色音色。</li>
+      </ol>
+
+      <h2>2. 口型同步避开“恐怖谷”的三条护栏</h2>
+      <p>
+        拿到饱含情绪的对白干声后，怎么让角色嘴型严丝合缝？如今 <strong>Hedra</strong>、<strong>可灵对口型</strong>、<strong>Sync Labs</strong> 以及开源的 <strong>LatentSync</strong> 都能根据音素驱动唇齿与下颌肌肉。但老练的剪辑师一定会遵守三条铁律，彻底杜绝“数字人播报感”：
+      </p>
+      <ul>
+        <li><strong>千万别从头到尾盯着说话人的嘴拍！</strong>去拉片任何一部经典影视剧就会发现：当主角说一段十秒钟的扎心台词时，摄影机几乎有<strong>一半时间切在听话人的无声反应特写上</strong>！切一个攥紧拳头的手部特写、对手骤然收缩的瞳孔或旁观者的倒吸气，不仅直接省下一半对口型算力费，还能让你的片子瞬间拥有真正的电影视听语言。</li>
+        <li><strong>避开 90° 纯正侧面大开口说话：</strong>大多数口型模型在正脸和 45° 斜侧面表现最稳，遇到只露半边嘴唇的纯侧面剪影容易出现嘴角撕裂。纯侧脸留给无声对视或倾听镜头。</li>
+        <li><strong>底图眉眼张力必须匹配音量：</strong>绝不能把一段撕心裂肺的咆哮音频喂给一张岁月静好的微笑底图！如果台词是怒吼，生底图时就必须先让人物皱眉、脖颈青筋微绷，上半张脸与嘴巴的情绪才能浑然一体。</li>
+      </ul>
+
+      <h2>3. 后期精剪：如何用 J-Cut 抹平“5 秒一段的 AI 机械感”？</h2>
+      <p>
+        为什么有些 AI 短片明明单镜头画质很好，看久了还是觉得一顿一顿的？因为新手习惯在每个 5.0 秒素材末尾把画面和声音齐刷刷一刀切断：<em>镜头 1 播完 → 停顿 → 硬切 → 镜头 2 开口。</em>
+      </p>
+      <div class="code-card">
+新手硬切流：[视频 A: 0–5秒] | [视频 B: 5–10秒]
+            [台词 A: 0–5秒] | [台词 B: 5–10秒]  ← 像节拍器一样生硬机械！
+
+专业精剪流：[视频 A: 0–3.8秒] | [视频 B(听者反应): 3.8–6.1秒] | [视频 C: 6.1–9.5秒]
+            [雨声与室内环境底噪（Room Tone）整场戏不断流铺底 ----------------------]
+            [角色 A 台词在 3.2秒切入 ----> 声音延续跨过画面切点 (L-Cut) ----------->]
+      </div>
+      <p>
+        把每条原始 AI 视频掐头去尾只留动态最稳的 <strong>1.8 到 3.8 秒</strong>，底层铺上一条绝不断流的室内空气底噪，让下一句说话人的吸气声提前 6 帧抢先入画（经典的 <strong>J-Cut</strong>），再叠加上清脆的皮鞋声、衣料摩擦声和转场低频震动（Sub-bass），AI 素材原本的碎片感会瞬间消失无踪。最后过一遍 Topaz Video AI 或原生 4K 超分消除涂抹伪影，把高描边动态字幕稳稳压在安全区内即可出片。
+      </p>
+
+      <h2>4. 降维商业杠杆：周末 48 小时五国语言同步出海</h2>
+      <p>
+        这正是 AI 短剧最具想象力的商业套利空间。传统真人短剧拍完中文版，想卖去欧美、拉美、印尼或日本，重拍太贵，硬配译制腔又跟演员嘴型对不上。而 AI 短剧天生保留了干净的对白轨、音效配乐分轨和无台词角色底片——只需将台词做本土化俚语润色，把<strong>同一批虚拟主演的声线</strong>直接克隆成英语、西语、葡语、印尼语和日语，把近景镜头重跑一遍口型同步，一个周末就能完成全球多语种矩阵分发。
+      </p>
+
+      <h2>5. 2026 版权确权与平台合规清单</h2>
+      <p>
+        最后一步，请把法务合规当成标准出片工序的一部分，而不是事后补救：
+      </p>
+      <div class="callout callout-green">
+        <div class="callout-title">工作室出片合规三件套</div>
+        <ul>
+          <li><strong>完整归档人类独创性证据链：</strong>以武汉江岸区法院 47 集 AI 短剧侵权胜诉案为代表的司法实践已经明确：受著作权保护的核心前提是证明多环节的人类智力选择与编排。请务必使用网盘或 Git 归档带日期的剧本修改稿、角色四视图、提示词工程日志与剪映/达芬奇时间线工程文件。</li>
+          <li><strong>严守肖像权与声音权红线：</strong>切勿未经授权拿真人明星照片训 LoRA 或克隆配音演员声线。坚持使用原生合成的原创虚拟面孔与正规商用授权音色库，才能确保海内外长线发行零隐患。</li>
+          <li><strong>规范添加 AI 生成标识：</strong>上线抖音、快手、红果、TikTok、YouTube 及 ReelShort 时，同步做好片尾/画面显著提示与平台 AIGC 元数据勾选，严格符合广电微短剧分类分层审核及海外平台合成媒体规范。</li>
+        </ul>
+      </div>
+
+      <p>
+        把这五个环节串在一起——掐准秒表的留存编剧、锁死骨相的角色圣经、按戏派单的多模型摄影、真人导戏的语音迁移，再加上消除接缝的声音精剪——AI 就不再是博眼球的噱头，而是三五人小团队也能跑通全球连载的超级制片厂。
+      </p>
+
+      <p style="margin-top: 2.5rem;">
+        <a href="../index.html" class="btn btn-primary">← 返回 9×16 Craft 综述总览首页</a>
+      </p>
+    </div>
+  </article>
+
   <footer class="site-footer">
     <div class="container footer-bottom" style="padding-top: 0;">
-      <span><a href="../index.html" style="color: #fff;">← Back to 9×16 Craft Overview</a></span>
-      <span>Chapter 04 of 04 · AI Micro-Drama Production Survey</span>
+      <span>
+        <a href="../index.html" style="color: #fff;">
+          <span class="lang-en">← Back to 9×16 Craft Overview</span>
+          <span class="lang-zh">← 返回 9×16 Craft 总览首页</span>
+        </a>
+      </span>
+      <span>
+        <span class="lang-en">Chapter 04 of 04 · AI Micro-Drama Production Survey</span>
+        <span class="lang-zh">第 04 / 04 章 · AI 短剧制作方法综述</span>
+      </span>
     </div>
   </footer>
 </body>

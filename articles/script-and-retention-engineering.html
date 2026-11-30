@@ -7,6 +7,7 @@
   <meta name="description" content="How vertical short-drama writers engineer retention hooks, adapt novels into shot-by-shot AI beat sheets with LLMs, and design Episode-10 paywall cliffhangers." />
   <link rel="canonical" href="https://chinaml.github.io/articles/script-and-retention-engineering.html" />
   <link rel="stylesheet" href="../styles.css" />
+  <script src="../lang.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -16,16 +17,20 @@
         <span>9×16 Craft</span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="../index.html">← Field Guide Home</a>
-        <a href="script-and-retention-engineering.html" class="active">01. Scripting</a>
-        <a href="character-consistency-playbook.html">02. Consistency</a>
-        <a href="video-models-and-vertical-camera.html">03. Camera</a>
-        <a href="voice-lipsync-and-post.html">04. Voice &amp; Law</a>
+        <a href="../index.html"><span class="lang-en">← Field Guide Home</span><span class="lang-zh">← 返回总览首页</span></a>
+        <a href="script-and-retention-engineering.html" class="active"><span class="lang-en">01. Scripting</span><span class="lang-zh">01. 剧本留存</span></a>
+        <a href="character-consistency-playbook.html"><span class="lang-en">02. Consistency</span><span class="lang-zh">02. 角色一致</span></a>
+        <a href="video-models-and-vertical-camera.html"><span class="lang-en">03. Camera</span><span class="lang-zh">03. 竖屏调度</span></a>
+        <a href="voice-lipsync-and-post.html"><span class="lang-en">04. Voice &amp; Law</span><span class="lang-zh">04. 配音与合规</span></a>
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">中文</button>
+        </div>
       </nav>
     </div>
   </header>
 
-  <article>
+  <article class="lang-en">
     <header class="article-header">
       <div class="prose-container">
         <span class="eyebrow">Chapter 01 · Script &amp; Retention Engineering</span>
@@ -63,7 +68,7 @@
         In coin-unlock apps, Episodes 1 through 10 are typically free user-acquisition funnels. That means <strong>Episode 10 (or 11)</strong> isn’t just another cliffhanger—it is your season’s biggest emotional turning point, where the protagonist’s hidden identity, counter-attack, or sci-fi twist is 99% loaded and viewers happily pay $5 to see the payoff in Episode 11.
       </div>
 
-      <h2>2. Writing specifically for AI Video Strengths (and Dodging Its Traps)</h2>
+      <h2>2. Writing Specifically for AI Video Strengths (and Dodging Its Traps)</h2>
       <p>
         Here is where AI micro-dramas diverge sharply from live-action shoots. In live action, filming two actors arguing around a dinner table while eating soup is cheap, and filming a dragon landing on an aircraft carrier costs $2 million. <strong>In AI video, that math is completely upside down!</strong>
       </p>
@@ -109,10 +114,102 @@ Pass 3 (The Human Table Read): A human writer reads every line aloud with a stop
     </div>
   </article>
 
+  <article class="lang-zh">
+    <header class="article-header">
+      <div class="prose-container">
+        <span class="eyebrow">第 01 章 · 剧本与留存工程</span>
+        <h1>黄金 3–15–60 法则：写出让人划不走的竖屏短剧剧本</h1>
+        <p class="article-subtitle">
+          再顶级的 AI 视频模型也救不活一个慢热剧本。为什么传统电影学院派的叙事结构在手机屏幕上会瞬间崩盘？一起来看看头部短剧编剧间真正落地的节拍表工作流。
+        </p>
+        <div class="byline">9×16 Craft 编辑部出品 · 约 9 分钟阅读</div>
+      </div>
+    </header>
+
+    <div class="prose prose-container">
+      <p>
+        想象一下你走进电影院：花了六十块钱买票，捧着爆米花，手机调成静音。就算导演开场花整整四分钟拍一段小镇航拍长镜头配爵士乐，你也会耐心地靠在椅背上欣赏氛围感。
+      </p>
+      <p>
+        现在换个场景：你挤在晚高峰地铁里，大拇指悬在屏幕上方半毫米，背后有三千条短视频排队抢你的注意力。如果前两秒还是慢悠悠的空镜，1.8 秒内你绝对已经划走了。
+      </p>
+      <p>
+        这种极其残酷的观看场景差异，解释了为什么很多画面精美的 AI 实验短片一旦改成连续短剧就数据扑街。在竖屏微短剧（海外称 Vertical Micro-Drama）的世界里，叙事遵循的是制片人常说的<strong>“高压锅倒计时”</strong>——也就是<strong>黄金 3–15–60 法则</strong>。
+      </p>
+
+      <h2>1. 拆解 3–15–60 秒留存节拍器</h2>
+      <p>
+        无论是海外的 ReelShort、DramaBox，还是国内的红果、抖音、快手，单集标准时长通常在 <strong>60 到 90 秒</strong>之间，整季 50 到 90 集。后台留存曲线反复验证了每一集里的三道生死门：
+      </p>
+      <ul>
+        <li><strong>0–3 秒（贴脸冷启动冲突）：</strong>绝对不要拍主角起床、推门走进办公室、或者寒暄“张总早上好”。第一帧必须直接切入风暴中心：一纸协议拍在红木桌上、护身玉佩当场炸裂、或者隐瞒身份的千亿创始人在自家晚宴门口被保安拦下。前 3 秒必须同时给出一个<strong>视觉悬念</strong>和一种<strong>情绪不公感</strong>。</li>
+        <li><strong>每 15–20 秒（微反转推进）：</strong>信息差或权力关系必须发生一次跳动。如果第 5 秒反派当众羞辱主角，那么到第 20 秒要么神秘大人物推门救场，要么桌底录音笔亮起红灯，要么赌注直接翻倍。平铺直叙聊两分钟背景设定，等于直接把观众往外推。</li>
+        <li><strong>55–85 秒（硬核断章钩子）：</strong>永远不要在本集末尾把爽点彻底演完——把打脸结果留到<strong>下一集的第 10 秒</strong>兑现，然后再点着下一根导火索！本集最后一帧，一定要卡在电梯门缓缓打开、亲子鉴定翻开一半、或台词说到最关键半句的瞬间黑屏。</li>
+      </ul>
+
+      <div class="callout">
+        <div class="callout-title">第 8–12 集黄金付费墙架构</div>
+        在单集解锁或充值看剧的 App 里，前 10 集通常是免费投流漏斗。这意味着<strong>第 10 集（或第 11 集）结尾</strong>绝不是普通悬念，而是全季蓄力最满的情绪火山口——主角底牌亮到 99%、反击蓄势待发，才能让心痒难耐的观众毫不犹豫掏出几十块钱解锁第 11 集。
+      </div>
+
+      <h2>2. 扬长避短：专为 AI 视频特性“量身定制”剧本</h2>
+      <p>
+        这一点是 AI 短剧与真人实拍短剧最大的分水岭！在真人剧组里，拍两个人围着餐桌边喝汤边吵架几乎不花钱，但拍一条巨龙降落在航母甲板上得烧掉上千万特效费；<strong>而在 AI 视频里，这笔账完全是反过来的！</strong>
+      </p>
+      <p>
+        AI 模型最擅长生成雪山古刹、赛博废土、深海巨兽和末日天灾；反倒是“连续十个镜头拿着勺子喝同一碗汤”，极容易出现勺子凭空消失、汤碗花纹乱变的连戏噩梦。所以懂行的 AI 编剧从立项第一天起就会写“AI 原生剧本”：
+      </p>
+      <ol>
+        <li><strong>主攻高概念与强奇观题材：</strong>玄幻修仙、规则怪谈、无限流时间循环、末日求生、志怪悬疑以及国风漫剧，能把 AI 的视觉奇观优势拉满，对小成本实拍形成降维打击。</li>
+        <li><strong>控制单镜头同框说话人数：</strong>尽量把重头对手戏拆解为干净的单人特写和双人纵深关系镜，少写“五个人围在桌边互相递文件”的复杂群戏调度。</li>
+        <li><strong>把潜台词外化为强视觉符号：</strong>与其写“他手指微微摩挲衣角表现焦虑”，不如直接给强视觉镜头——表面崩裂的怀表、雨夜车窗上闪烁的红蓝警灯、或者人物脸上一瞬间冷暖逆转的光影。</li>
+      </ol>
+
+      <h2>3. 怎样用大模型辅助写剧，却不染上“AI 股文腔”？</h2>
+      <p>
+        如果你直接对大模型说“帮我写第 1 集逆袭爽剧剧本”，十有八九会吐出一堆尬到脚趾抠地的陈词滥调，比如<em>“哼，王总，今天之辱我定让你百倍奉还！”</em> 专业编剧室从不让 AI 一键直出终稿，而是跑一套<strong>“三轮人机协同改稿流”</strong>：
+      </p>
+
+      <div class="code-card">
+第 1 轮（全季爽点排布）：将 60 集拆为 6 个十集小单元，用大模型排出每集的情绪曲线、信息翻转点与第 10 集大付费点。
+第 2 轮（节拍转分镜表）：将单集剧本拆成 14–18 个独立视觉镜头（每镜 3–5 秒），强制标注景别、@角色ID、服装编号与情绪强度。
+第 3 轮（人类掐表顺词）：真人编剧拿着秒表把所有台词大声读一遍——狠心砍掉 40% 的书面水词，改成带呼吸感和火药味的大白话。
+      </div>
+
+      <p>
+        特别注意第 3 轮里的“秒表铁律”：一集 75 秒的竖屏短剧，中英文折算下来最舒服的对白量只有 <strong>180 到 240 个汉字左右（英文约 130–170 词）</strong>。为什么要留白？因为真实的人声需要倒吸凉气、需要停顿冷笑，观众也需要半秒钟看清对手震惊的眼神特写！
+      </p>
+
+      <h2>4. 实战对比：如何抢救一个“必划走”的平庸开场？</h2>
+      <p>
+        对比一下新手常见的开场分镜和留存工程改造后的 AI 分镜表：
+      </p>
+      <ul>
+        <li><strong>反面教材（4 秒内必划走）：</strong>镜头 1：白天写字楼外景航拍（4秒）。镜头 2：女主林夏抱着文件夹走过长走廊（4秒）。镜头 3：林夏敲门走进总裁办说：“陈总早上好，请问您现在方便聊一下三季度并购案吗？”（观众在第 3 秒已经划走了。）</li>
+        <li><strong>留存改造版开场：</strong>镜头 1（0:00–0:02，极特写）：鲜红的“开除通知”印章重重砸在林夏署名的核心专利图纸上，画外传来玻璃杯摔碎声。镜头 2（0:02–0:05，面部紧特写，<code>@林夏_西装A</code>）：林夏眼神平静得可怕，藏在桌下的拇指轻轻按下手机上的“全员投屏发送”。台词：<em>“代码你可以抢走——但你最好先回头看看大厅那块屏幕。”</em></li>
+      </ul>
+      <p>
+        同一个故事，不增加一分钱算力成本，完播留存却能差出十倍。当你的分镜表全部拆成了带角色编号、服装编号的 3–5 秒颗粒度镜头后，接下来就要迎战 AI 影视制作里最硬的一块骨头：怎么让主角不换脸。
+      </p>
+
+      <p style="margin-top: 2.5rem;">
+        <a href="character-consistency-playbook.html" class="btn btn-primary">下一章：第 02 章 — 终结“换脸漂移” →</a>
+      </p>
+    </div>
+  </article>
+
   <footer class="site-footer">
     <div class="container footer-bottom" style="padding-top: 0;">
-      <span><a href="../index.html" style="color: #fff;">← Back to 9×16 Craft Overview</a></span>
-      <span>Chapter 01 of 04 · AI Micro-Drama Production Survey</span>
+      <span>
+        <a href="../index.html" style="color: #fff;">
+          <span class="lang-en">← Back to 9×16 Craft Overview</span>
+          <span class="lang-zh">← 返回 9×16 Craft 总览首页</span>
+        </a>
+      </span>
+      <span>
+        <span class="lang-en">Chapter 01 of 04 · AI Micro-Drama Production Survey</span>
+        <span class="lang-zh">第 01 / 04 章 · AI 短剧制作方法综述</span>
+      </span>
     </div>
   </footer>
 </body>

@@ -7,6 +7,7 @@
   <meta name="description" content="Practical 9:16 cinematography for AI micro-dramas: framing for mobile UI dead zones, Start/End Frame choreography, and routing shots across Kling, Seedance, Veo, Runway, and Wan." />
   <link rel="canonical" href="https://chinaml.github.io/articles/video-models-and-vertical-camera.html" />
   <link rel="stylesheet" href="../styles.css" />
+  <script src="../lang.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -16,16 +17,20 @@
         <span>9×16 Craft</span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="../index.html">← Field Guide Home</a>
-        <a href="script-and-retention-engineering.html">01. Scripting</a>
-        <a href="character-consistency-playbook.html">02. Consistency</a>
-        <a href="video-models-and-vertical-camera.html" class="active">03. Camera</a>
-        <a href="voice-lipsync-and-post.html">04. Voice &amp; Law</a>
+        <a href="../index.html"><span class="lang-en">← Field Guide Home</span><span class="lang-zh">← 返回总览首页</span></a>
+        <a href="script-and-retention-engineering.html"><span class="lang-en">01. Scripting</span><span class="lang-zh">01. 剧本留存</span></a>
+        <a href="character-consistency-playbook.html"><span class="lang-en">02. Consistency</span><span class="lang-zh">02. 角色一致</span></a>
+        <a href="video-models-and-vertical-camera.html" class="active"><span class="lang-en">03. Camera</span><span class="lang-zh">03. 竖屏调度</span></a>
+        <a href="voice-lipsync-and-post.html"><span class="lang-en">04. Voice &amp; Law</span><span class="lang-zh">04. 配音与合规</span></a>
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">中文</button>
+        </div>
       </nav>
     </div>
   </header>
 
-  <article>
+  <article class="lang-en">
     <header class="article-header">
       <div class="prose-container">
         <span class="eyebrow">Chapter 03 · 9:16 Cinematography &amp; Model Routing</span>
@@ -95,10 +100,88 @@ Video Prompt: "Rapid camera tilt up as the woman slams her hand down, knocking t
     </div>
   </article>
 
+  <article class="lang-zh">
+    <header class="article-header">
+      <div class="prose-container">
+        <span class="eyebrow">第 03 章 · 9:16 竖屏摄影调度与模型分工</span>
+        <h1>导演虚拟摄影机：首尾帧控场与五大视频模型分工</h1>
+        <p class="article-subtitle">
+          从 16:9 横屏切到 9:16 竖屏，过去所有的站位逻辑都要推倒重来。来看看一线 AI 导演是如何用纵深构图制造压迫感、用首尾帧锁死物理轨迹，并把一集 16 个镜头精准派单给不同模型的。
+        </p>
+        <div class="byline">9×16 Craft 编辑部出品 · 约 10 分钟阅读</div>
+      </div>
+    </header>
+
+    <div class="prose prose-container">
+      <p>
+        在传统 16:9 横屏电影里，横向空间是白送的：你可以让男女主坐在长皮沙发的左右两端，中间留出大片呼吸感，让观众的视线左右来回扫视。但如果你敢在 9:16 的手机竖屏里这么摆，两个演员会瞬间缩成邮票大小，而画面的上半截全是空荡荡的天花板，下半截全是地毯。
+      </p>
+      <p>
+        更要命的是，绝大多数基础视觉模型在预训练时吃的是横屏电影剧照。如果你不在生图提示词里主动接管竖屏构图，AI 就会默认留出诡异的大片头顶留白，或者把人物的手腕齐刷刷切在画框边缘。
+      </p>
+
+      <h2>1. 竖屏 9:16 构图调度的三条铁律</h2>
+      <ol>
+        <li><strong>用“前后纵深”代替“左右并排”：</strong>当两个角色需要同框对峙时，沿着 Z 轴（景深方向）排布！让角色 A 站在前景偏左（肩部以上清晰入画），角色 B 站在其右后方处于浅景深虚化中，然后通过<strong>焦点切换（Rack Focus）</strong>来回传递戏剧重心。竖屏天生适合表现“隔着肩膀对峙”的压迫感。</li>
+        <li><strong>死守 App 界面遮挡死区：</strong>无论在抖音、红果、TikTok 还是 ReelShort，画面最右侧 14%–16% 会被点赞、评论、收藏和选集按钮盖住，底部 20%–22% 会铺满剧名简介和进度条。人物眼睛必须稳稳落在<strong>屏幕上中三分之一处（距顶边 30%–42%）</strong>，手机短信特写、毒戒指等关键线索道具绝不能放在右下角！</li>
+        <li><strong>特写为王（70 / 20 / 10 景别配比）：</strong>一集节奏紧凑的微短剧，最舒服的景别比例是 <strong>70% 近景与面部大特写</strong>、<strong>20% 过肩与前后纵深双人镜</strong>，只留 <strong>10% 全景建立镜头</strong>（且单镜停留不超过 1.5–2.5 秒，交代完空间立刻切近景）。</li>
+      </ol>
+
+      <h2>2. 摆脱动作盲盒：首尾帧锚定（Start &amp; End Frame）</h2>
+      <p>
+        假设你只喂一张起始图给视频模型，写下提示词：<em>“林夏猛地站起身，带翻红酒杯，居高临下怒视镜头。”</em> 只靠单图盲跑，一半概率她站起来慢吞吞像做广播体操，另一半概率红酒杯在空中走出反重力弧线。
+      </p>
+      <p>
+        现代 AI 视频导演手中最强的控场神器，就是<strong>首尾帧双端锁死</strong>（可灵 Kling、Google Veo、通义万相 Wan、Seedance 等均已深度支持）：
+      </p>
+      <div class="code-card">
+首帧 A（0.0秒起始图）：林夏平静坐在餐桌前，指尖轻搭高脚杯杯柱。
+尾帧 B（4.5秒结束图）：低角度仰拍林夏笔直站立，白色桌布上大片红酒泼洒蔓延。
+动态提示词："摄影机快速上摇仰拍，女子手掌拍桌猛然起身，带翻红酒杯泼洒在桌布上，眼神凌厉俯视镜头。"
+      </div>
+      <p>
+        当你把动作的<strong>起点和终点构图全部提前审定锁死</strong>，视频模型就不再需要“瞎猜怎么演”，而只需要计算两点之间最合理的物理运动过渡！更丝滑的进阶技巧是：用 <code>ffmpeg</code> 或剪辑软件导出镜头 1 的最后一帧，用图生图微调机位角度后直接作为镜头 2 的首帧，就能剪出电影级的顺畅动作接戏（Match-on-Action）。
+      </p>
+
+      <h2>3. 多模型协同派单：一集 16 个镜头怎么分？</h2>
+      <p>
+        如果你去问五位月产百集的 AI 短剧制片人“你们主力用哪家模型”，他们准会笑着回答：<em>“全用——看拍哪场戏！”</em> 下面是一集标准 16 镜短剧的真实片场派单逻辑：
+      </p>
+      <ul>
+        <li><strong>第 1、9 镜（城市雨夜氛围空镜 / 物理光影大场面）：</strong>派给 <strong>Google Veo (3.1)</strong>。遇到摩天大楼玻璃上的雨痕折射、车灯体积雾以及同步生成的雷雨环境底噪，Veo 的物理光影质感极具大片感。</li>
+        <li><strong>第 2、5、8、12 镜（推搡打斗、转身抓手与双人肢体调度）：</strong>派给<strong>可灵 Kling (3.0)</strong>。可灵对人体重心惯性、衣摆飘动物理反馈以及长走廊跟拍的稳定度在实战中极其抗打。</li>
+        <li><strong>第 3、6、11 镜（手持特殊道具与多元素连戏）：</strong>派给<strong>字节 Seedance (2.5)</strong>。当主角需要拿着一把雕花古匕首在特定祠堂场景里完成连贯动作时，多模态参考能极大降低“拍着拍着匕首变成菜刀”的概率。</li>
+        <li><strong>第 4、10、15 镜（微妙克制的哭戏与眼神微表情）：</strong>派给 <strong>Runway (Gen-4 / Act-Two)</strong>。文字提示词很难精准描述<em>“嘴角强撑苦笑但左眼眼眶微颤”</em>的复杂情绪，导演直接拿手机前置摄像头演 4 秒钟，用 Act-Two 把真实面部肌肉运动迁移到角色静帧上，一秒注入灵魂。</li>
+        <li><strong>远景群演与固定套路动作批处理：</strong>派给 ComfyUI 里的开源 <strong>Wan (2.6)</strong> 搭配骨骼姿态 ControlNet，用极低的云端算力成本批量跑出精准走位。</li>
+      </ul>
+
+      <div class="callout">
+        <div class="callout-title">真正管用的运镜动词清单</div>
+        少写<em>“史诗大片感、8K 极致画质、大师级杰作”</em>这类毫无指向的形容词！视频模型最听得懂的是具体物理摄影机指令：<code>手持缓推近景 (handheld push-in)</code>、<code>向左急摇揭示 (whip pan left)</code>、<code>前景手枪虚化切焦至后景门口 (rack focus)</code>、<code>三脚架固定机位 (locked-off static shot)</code>。记住：在快节奏吵架戏里，<strong>稳稳的固定机位往往比到处乱飘的无人机运镜高级得多！</strong>
+      </div>
+
+      <p>
+        当硬盘里躺满了构图扎实、骨相统一的 9:16 视频素材时，这出戏的“骨架与皮囊”已经齐了。最后一章，我们来给它装上真正能催泪抓人的灵魂——声音与精剪。
+      </p>
+
+      <p style="margin-top: 2.5rem;">
+        <a href="voice-lipsync-and-post.html" class="btn btn-primary">下一章：第 04 章 — 配音、J-Cut 剪辑与版权合规 →</a>
+      </p>
+    </div>
+  </article>
+
   <footer class="site-footer">
     <div class="container footer-bottom" style="padding-top: 0;">
-      <span><a href="../index.html" style="color: #fff;">← Back to 9×16 Craft Overview</a></span>
-      <span>Chapter 03 of 04 · AI Micro-Drama Production Survey</span>
+      <span>
+        <a href="../index.html" style="color: #fff;">
+          <span class="lang-en">← Back to 9×16 Craft Overview</span>
+          <span class="lang-zh">← 返回 9×16 Craft 总览首页</span>
+        </a>
+      </span>
+      <span>
+        <span class="lang-en">Chapter 03 of 04 · AI Micro-Drama Production Survey</span>
+        <span class="lang-zh">第 03 / 04 章 · AI 短剧制作方法综述</span>
+      </span>
     </div>
   </footer>
 </body>
